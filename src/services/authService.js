@@ -1,6 +1,6 @@
 // Usuarios fijos solo para el prototipo (contraseñas en texto plano)
 const USERS = {
-  admin:   { password: 'admin123',   permissions: ['create', 'read'] },
+  admin:   { password: 'admin123',   permissions: ['create', 'read', 'admin'] },
   creador: { password: 'creador123', permissions: ['create', 'read'] },
   lector:  { password: 'lector123',  permissions: ['read'] },
 };

@@ -11,7 +11,8 @@ exports.index = (req, res) => {
 };
 
 exports.create = (req, res) => {
-  const result = placeService.create(req.body);
+  const result = placeService.create(req.body, req.session.user);
+  
 
   res.status(result.status).render('layouts/panel', {
     ...result.data,

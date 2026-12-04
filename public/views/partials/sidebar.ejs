@@ -19,6 +19,14 @@
           <i class="sidebar-icon">⌂</i>
           <span>Lugares</span>
         </a>
+
+        <a
+          href="/mis-qr"
+          class="sidebar-link <%= currentPath.startsWith('/mis-qr') ? 'active' : '' %>"
+        >
+          <i class="sidebar-icon">✎</i>
+          <span><%= user.permissions.includes('admin') ? 'Todos los QR' : 'Mis QR' %></span>
+        </a>
       <% } %>
 
       <% if (user && user.permissions && user.permissions.includes('read')) { %>

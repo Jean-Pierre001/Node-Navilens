@@ -22,4 +22,8 @@ db.exec(`
   );
 `);
 
+// Bases ya creadas: agrega la columna del dueño sin perder datos
+const hasOwner = db.prepare('PRAGMA table_info(markers)').all().some((c) => c.name === 'owner');
+if (!hasOwner) db.exec('ALTER TABLE markers ADD COLUMN owner TEXT');
+
 module.exports = db;

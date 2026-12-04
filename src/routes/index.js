@@ -2,6 +2,7 @@ const router = require('express').Router();
 const auth = require('../controllers/authController');
 const places = require('../controllers/placeController');
 const reader = require('../controllers/readerController');
+const manage = require('../controllers/manageController');
 const { can } = require('../utils/auth');
 
 router.get('/login', auth.form);
@@ -11,6 +12,11 @@ router.post('/logout', auth.logout);
 router.get('/', can('create'), places.index);
 router.post('/places', can('create'), places.create);
 router.get('/places/:code', can('create'), places.show);
+
+router.get('/mis-qr', can('create'), manage.index);
+router.get('/mis-qr/:code/editar', can('create'), manage.edit);
+router.post('/mis-qr/:code', can('create'), manage.update);
+router.post('/mis-qr/:code/borrar', can('create'), manage.destroy);
 
 router.get('/reader', can('read'), reader.index);
 router.get('/api/contents', can('read'), reader.contents);

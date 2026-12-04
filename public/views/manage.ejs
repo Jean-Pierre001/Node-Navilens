@@ -1,0 +1,48 @@
+<section class="manage-page">
+
+  <div class="page-header">
+    <div>
+      <h2><%= isAdmin ? 'Todos los QR' : 'Mis QR' %></h2>
+      <p><%= isAdmin ? 'Editá o borrá cualquier QR del sistema.' : 'Editá o borrá los QR que creaste.' %></p>
+    </div>
+  </div>
+
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+
+  <% if (success) { %>
+    <p class="success" role="status"><%= success %></p>
+  <% } %>
+
+  <% if (places.length === 0) { %>
+    <p class="empty-state">No hay QR para mostrar.</p>
+  <% } else { %>
+    <div class="manage-items">
+      <% places.forEach((p) => { %>
+        <article class="manage-item">
+          <div class="manage-info">
+            <strong><%= p.title %></strong>
+            <span>
+              Tag <%= p.code %><% if (isAdmin) { %> · Creado por <%= p.owner || 'sin dueño' %><% } %>
+            </span>
+          </div>
+
+          <div class="manage-actions">
+            <a class="manage-button" href="/places/<%= p.code %>">Ver</a>
+            <a class="manage-button" href="/mis-qr/<%= p.code %>/editar">Editar</a>
+
+            <form
+              method="post"
+              action="/mis-qr/<%= p.code %>/borrar"
+              data-confirm="¿Borrar &quot;<%= p.title %>&quot; (tag <%= p.code %>)? No se puede deshacer."
+            >
+              <button type="submit" class="manage-button danger">Borrar</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+
+</section>

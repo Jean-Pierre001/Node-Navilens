@@ -1,0 +1,83 @@
+/* =========================================================
+   MANAGE QR
+========================================================= */
+
+.manage-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.manage-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel-surface);
+}
+
+.manage-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.manage-info strong {
+  font-size: 13px;
+}
+
+.manage-info span {
+  color: var(--panel-muted);
+  font-size: 11px;
+}
+
+.manage-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.manage-actions form {
+  margin: 0;
+}
+
+.manage-button {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--panel-text);
+  font-size: 12px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.manage-button:hover {
+  background: var(--panel-hover);
+}
+
+.manage-button.danger {
+  border-color: #713b42;
+  color: #fca5a5;
+}
+
+.manage-button.danger:hover {
+  background: #38252a;
+}
+
+.manage-cancel {
+  color: var(--panel-muted);
+  font-size: 12px;
+}
+
+.success {
+  margin-bottom: 20px;
+  color: #86efac;
+  font-size: 13px;
+}
