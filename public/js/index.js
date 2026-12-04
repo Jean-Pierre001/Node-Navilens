@@ -1,8 +1,3 @@
-/* ==========================================================================
-   MAIN JS INDEX
-   ========================================================================== */
-
-import "./print.js";
-import "./scanner.js";
-import "./speech.js";
-import "./result.js";
+// Punto de entrada: comentar una línea desactiva esa función
+import './print.js';
+import './scanner.js';

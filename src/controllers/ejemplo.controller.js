@@ -1,4 +1,4 @@
-import { findMarkerByCode } from "../database/marker.database.js";
+import { findMarkerByCode } from "../database/ejemplo.database.js";
 
 export function getMarker(req, res) {
   const marker = findMarkerByCode(req.params.code);

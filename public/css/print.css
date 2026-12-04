@@ -1,0 +1,3 @@
+.sheet { text-align: center; }
+.tag svg { width: min(100%, 15cm); height: auto; }
+@media print { nav, button { display: none; } }

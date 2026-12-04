@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AprilTag Voz</title>
+  <link rel="stylesheet" href="/css/index.css">
+  <script type="module" src="/js/index.js"></script>
+</head>
+<body>
+  <nav><a href="/">Lugares</a> <a href="/reader">Lector</a></nav>
+  <main>
+    <section class="sheet">
+      <h1><%= place.title %></h1>
+      <div class="tag"><%- svg %></div>
+      <p>tag36h11, ID <%= place.code %></p>
+    </section>
+    <button type="button" data-print>Imprimir</button>
+  </main>
+</body>
+</html>

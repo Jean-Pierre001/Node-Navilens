@@ -1,1 +1,1 @@
-document.querySelector("#print")?.addEventListener("click", () => window.print());
+document.querySelector('[data-print]')?.addEventListener('click', () => window.print());

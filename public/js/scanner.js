@@ -1,87 +1,74 @@
-import { showMarker, showError, hideResult } from "./result.js";
+import { speak } from './speech.js';
 
-const reader = document.querySelector("#reader");
-const camera = document.querySelector("#camera");
-const video = document.querySelector("#video");
-const toggle = document.querySelector("#toggle");
-const canvas = document.createElement("canvas");
-let stream = null;
+const REPEAT_AFTER_MS = 4000; // el mismo tag se repite solo si dejó de verse este tiempo
+const root = document.querySelector('[data-reader]');
 
-// Solo se aceptan direcciones de este sitio con la forma /q/CODIGO
-function readCode(value) {
-  try {
-    const url = new URL(value);
-    const match = url.pathname.match(/^\/q\/([A-Z0-9]+)$/);
-    return url.origin === location.origin && match ? match[1] : null;
-  } catch {
-    return null;
-  }
-}
+if (root) {
+  const $ = (name) => root.querySelector(`[data-${name}]`);
+  const video = $('video');
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const lastSeen = new Map();
+  let contents;
+  let previous = new Set(); // tags del cuadro anterior
+  let worker;
 
-function stopCamera() {
-  stream?.getTracks().forEach((track) => track.stop());
-  stream = null;
-  camera.hidden = true;
-  toggle.textContent = "Activar cámara";
-}
+  const say = (text) => {
+    $('text').textContent = text;
+    speak(text);
+  };
 
-function scan() {
-  if (!stream) return;
+  const announce = (code) => {
+    const now = Date.now();
+    const isNew = now - (lastSeen.get(code) ?? 0) > REPEAT_AFTER_MS;
+    lastSeen.set(code, now);
+    if (!isNew) return;
 
-  if (video.readyState === video.HAVE_ENOUGH_DATA) {
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    const context = canvas.getContext("2d", { willReadFrequently: true });
-    context.drawImage(video, 0, 0);
-    const image = context.getImageData(0, 0, canvas.width, canvas.height);
-    const found = window.jsQR(image.data, image.width, image.height);
+    const place = contents.get(code);
+    if (!place) return say('Este código no pertenece al sistema.');
+    // Orden de lectura: lo urgente primero
+    say([place.title, place.warning, place.description, place.instructions]
+      .filter(Boolean)
+      .map((t) => t.replace(/[.\s]+$/, ''))
+      .join('. ') + '.');
+  };
 
-    if (found?.data) {
-      stopCamera();
-      navigator.vibrate?.(200); // aviso táctil donde el teléfono lo permite
-      const code = readCode(found.data);
-      return code ? showMarker(code) : showError("Este código no pertenece al sistema.");
+  const sendFrame = () => {
+    if (!video.videoWidth) return requestAnimationFrame(sendFrame);
+    const scale = Math.min(1, 640 / video.videoWidth);
+    canvas.width = Math.round(video.videoWidth * scale);
+    canvas.height = Math.round(video.videoHeight * scale);
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const gray = new Uint8Array(width * height);
+    for (let i = 0; i < gray.length; i++) {
+      gray[i] = (data[i * 4] + data[i * 4 + 1] + data[i * 4 + 2]) / 3;
     }
-  }
-  requestAnimationFrame(scan);
-}
+    worker.postMessage({ gray, width, height }, [gray.buffer]);
+  };
 
-function cameraError(error) {
-  if (error.name === "NotAllowedError") {
-    return "Permiso de cámara denegado. Habilitalo desde el candado de la barra de direcciones y recargá la página.";
-  }
-  if (error.name === "NotFoundError") return "No se encontró ninguna cámara.";
-  if (error.name === "NotReadableError") return "Otra aplicación está usando la cámara.";
-  return "No se pudo usar la cámara.";
-}
+  $('start').addEventListener('click', async () => {
+    $('start').disabled = true;
+    speak('Cámara iniciada.'); // el primer audio debe salir de un toque del usuario
+    try {
+      const list = await (await fetch('/api/contents')).json();
+      contents = new Map(list.map((p) => [p.code, p]));
+      video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      await video.play();
 
-async function startCamera() {
-  // Los navegadores solo permiten la cámara en HTTPS o en localhost
-  if (!navigator.mediaDevices?.getUserMedia) {
-    return showError("La cámara necesita una conexión segura: usá HTTPS o localhost.");
-  }
-
-  hideResult();
-  toggle.disabled = true;
-  try {
-    // Esta llamada es la que muestra el pedido de permiso
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-    video.srcObject = stream;
-    camera.hidden = false;
-    toggle.textContent = "Cancelar";
-    await video.play();
-    scan();
-  } catch (error) {
-    stopCamera();
-    showError(cameraError(error));
-  } finally {
-    toggle.disabled = false;
-  }
-}
-
-if (reader) {
-  toggle.addEventListener("click", () => (stream ? stopCamera() : startCamera()));
-  // Con código en la dirección se muestra el contenido; sin código se pide la cámara
-  if (reader.dataset.code) showMarker(reader.dataset.code);
-  else startCamera();
+      worker = new Worker('/js/detector.worker.js');
+      worker.onerror = () => { $('status').textContent = 'No se pudo cargar el detector.'; };
+      worker.onmessage = ({ data }) => {
+        // Solo cuenta si aparece en dos cuadros seguidos, para evitar lecturas falsas
+        data.codes.filter((code) => previous.has(code)).forEach(announce);
+        previous = new Set(data.codes);
+        $('status').textContent = 'Apuntá la cámara a un AprilTag.';
+        requestAnimationFrame(sendFrame); // un cuadro a la vez
+      };
+      sendFrame();
+    } catch (error) {
+      $('status').textContent = `No se pudo iniciar: ${error.message}`;
+      $('start').disabled = false;
+    }
+  });
 }

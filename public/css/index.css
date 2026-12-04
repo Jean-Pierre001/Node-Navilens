@@ -1,8 +1,4 @@
-/* ==========================================================================
-   MAIN CSS INDEX
-   ========================================================================== */
-
-@import "./main.css";   /* se aplica en todas las páginas */
-@import "./form.css";   /* formulario de creación */
-@import "./qr.css";     /* QR generado e impresión */
-@import "./reader.css"; /* página de lectura */
+/* Punto de entrada: comentar una línea desactiva ese estilo */
+@import url('./base.css');
+@import url('./reader.css');
+@import url('./print.css');
