@@ -1,1 +1,0 @@
--- Tablas: locations, markers, contents

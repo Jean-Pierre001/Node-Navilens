@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoftwareFreeYTD — Descargá desde cualquier plataforma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="brand">
+                Software<span>FreeYTD</span>
+            </div>
+            <div id="youtubeStatus" class="youtube-status">
+                Verificando YouTube...
+            </div>
+        </div>
+        <div class="brand-tag">
+            un enlace, cualquier origen
+        </div>
+    </header>
+
+    <div class="page-shell">
+
+        <aside class="sidebar sidebar-left" aria-label="Plataformas compatibles (video y en vivo)">
+
+            <div class="sidebar-group">
+                <h2>Video &amp; redes</h2>
+                <div class="sidebar-links">
+                    <button id="youtubeLoginBtn">
+                        Conectar YouTube
+                    </button>
+                    <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+                    <a href="https://vimeo.com" target="_blank" rel="noopener noreferrer">Vimeo</a>
+                    <a href="https://www.dailymotion.com" target="_blank" rel="noopener noreferrer">Dailymotion</a>
+                    <a href="https://www.reddit.com" target="_blank" rel="noopener noreferrer">Reddit</a>
+                    <a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer">Pinterest</a>
+                    <a href="https://www.tumblr.com" target="_blank" rel="noopener noreferrer">Tumblr</a>
+                </div>
+            </div>
+
+            <div class="sidebar-group">
+                <h2>En vivo</h2>
+                <div class="sidebar-links">
+                    <a href="https://www.twitch.tv" target="_blank" rel="noopener noreferrer">Twitch</a>
+                    <a href="https://kick.com" target="_blank" rel="noopener noreferrer">Kick</a>
+                    <a href="https://www.nicovideo.jp" target="_blank" rel="noopener noreferrer">Niconico</a>
+                    <a href="https://www.afreecatv.com" target="_blank" rel="noopener noreferrer">AfreecaTV</a>
+                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer">VK</a>
+                    <a href="https://ok.ru" target="_blank" rel="noopener noreferrer">Odnoklassniki</a>
+                </div>
+            </div> 
+
+            <div class="sidebar-group">
+                <h2>Audio &amp; música</h2>
+                <div class="sidebar-links">
+                    <a href="https://soundcloud.com" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+                    <a href="https://bandcamp.com" target="_blank" rel="noopener noreferrer">Bandcamp</a>
+                    <a href="https://www.mixcloud.com" target="_blank" rel="noopener noreferrer">Mixcloud</a>
+                    <a href="https://audiomack.com" target="_blank" rel="noopener noreferrer">Audiomack</a>
+                    <a href="https://www.npr.org" target="_blank" rel="noopener noreferrer">NPR</a>
+                </div>
+            </div>
+
+            <div class="sidebar-group">
+                <h2>Noticias &amp; medios</h2>
+                <div class="sidebar-links">
+                    <a href="https://www.bbc.com" target="_blank" rel="noopener noreferrer">BBC</a>
+                    <a href="https://www.cnn.com" target="_blank" rel="noopener noreferrer">CNN</a>
+                    <a href="https://www.bloomberg.com" target="_blank" rel="noopener noreferrer">Bloomberg</a>
+                    <a href="https://www.theguardian.com" target="_blank" rel="noopener noreferrer">The Guardian</a>
+                    <a href="https://www.cbsnews.com" target="_blank" rel="noopener noreferrer">CBS News</a>
+                    <a href="https://www.espn.com" target="_blank" rel="noopener noreferrer">ESPN</a>
+                    <a href="https://www.nbcnews.com" target="_blank" rel="noopener noreferrer">NBC</a>
+                </div>
+            </div>
+
+            <div class="sidebar-group">
+                <h2>Y más</h2>
+                <div class="sidebar-links">
+                    <a href="https://rumble.com" target="_blank" rel="noopener noreferrer">Rumble</a>
+                    <a href="https://streamable.com" target="_blank" rel="noopener noreferrer">Streamable</a>
+                    <a href="https://www.bitchute.com" target="_blank" rel="noopener noreferrer">BitChute</a>
+                    <a href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer">Bilibili</a>
+                    <a href="https://imgur.com" target="_blank" rel="noopener noreferrer">Imgur</a>
+                    <a href="https://9gag.com" target="_blank" rel="noopener noreferrer">9GAG</a>
+                </div>
+            </div>
+
+            <p class="sidebar-note">Consulte soporte para diversas plataformas</p>
+
+        </aside>
+
+        <main class="container">
+
+            <section class="hero">
+                <h1>Pegá el enlace.<br>Nosotros lo bajamos.</h1>
+                <p>No importa de dónde venga: pegalo y elegí cómo lo querés.</p>
+            </section>
+
+            <form class="panel" id="downloadForm">
+
+            <div class="field field-url">
+                <label for="url">Enlace</label>
+                <div class="url-input-row">
+                    <input
+                        type="text"
+                        id="url"
+                        class="urlInput"
+                        autocomplete="off"
+                        spellcheck="false"
+                        required
+                    >
+                    <button type="button" id="cancelDownloadBtn" class="cancel-download-btn" hidden>
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+
+            <div class="options-row">
+
+                <div class="format-toggle" role="group" aria-label="Formato de descarga">
+                    <button type="button" class="format-btn active" data-format="MP3">
+                        MP3 <span>audio</span>
+                    </button>
+                    <button type="button" class="format-btn" data-format="MP4">
+                        MP4 <span>video</span>
+                    </button>
+                </div>
+
+                <div class="checks-col">
+
+                    <label class="option-check">
+                        <input type="checkbox" id="isPlaylist">
+                        <span class="check-box"></span>
+                        <span class="check-label">Es una lista de reproducción</span>
+                    </label>
+
+                    <label class="option-check" id="trimCheckWrap">
+                        <input type="checkbox" id="trimToggle">
+                        <span class="check-box"></span>
+                        <span class="check-label">Previsualizar y recortar</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="field field-limit collapsible" id="limitField">
+                <label for="limit">Límite de elementos</label>
+                <input
+                    type="number"
+                    id="limit"
+                    class="limitInput"
+                    min="1"
+                    max="200"
+                    value="10"
+                >
+            </div>
+
+            <div class="trim-panel collapsible" id="trimPanel">
+                <div class="trim-inner">
+
+                    <div class="trim-state trim-loading" id="trimLoading">
+                        <span class="spinner" aria-hidden="true"></span>
+                        Obteniendo información del video...
+                    </div>
+
+                    <div class="trim-state trim-error" id="trimError">
+                        <span id="trimErrorMsg">No se pudo obtener la información.</span>
+                        <button type="button" class="trim-retry" id="trimRetryBtn">Reintentar</button>
+                    </div>
+
+                    <div class="trim-state trim-content" id="trimContent">
+
+                        <div class="trim-meta">
+                            <img id="trimThumb" alt="" class="trim-thumb">
+                            <div class="trim-meta-text">
+                                <div class="trim-title" id="trimTitle"></div>
+                                <div class="trim-uploader" id="trimUploader"></div>
+                            </div>
+                        </div>
+
+                        <!-- ---------- Reproductor completo ---------- -->
+                        <div class="trim-player" id="trimPlayer">
+
+                            <div class="trim-player-stage" id="trimPlayerStage">
+
+                                <video id="trimVideo" class="trim-stage-media" preload="none" playsinline></video>
+                                <audio id="trimAudio" preload="none"></audio>
+
+                                <div class="trim-player-poster" id="trimPlayerPoster">
+                                    <img id="trimPosterImg" alt="">
+                                </div>
+
+                                <button type="button" class="trim-player-bigplay" id="trimBigPlayBtn" aria-label="Reproducir el recorte">
+                                    <span id="trimBigPlayIcon">▶</span>
+                                    <span class="btn-spinner trim-bigplay-spinner" aria-hidden="true"></span>
+                                </button>
+
+                                <div class="trim-player-badge" id="trimBufferBadge">Cargando...</div>
+                            </div>
+
+                            <div class="trim-player-bar">
+
+                                <button type="button" class="trim-ctrl-btn" id="trimPlayBtn" aria-label="Reproducir / pausar">
+                                    <span id="trimPlayIcon">▶</span>
+                                    <span class="btn-spinner" aria-hidden="true"></span>
+                                </button>
+
+                                <span class="trim-ctrl-time" id="trimCurrentTimeLabel">00:00</span>
+
+                                <div class="trim-seek-wrap">
+                                    <div class="trim-seek-track">
+                                        <div class="trim-seek-progress" id="trimSeekProgress"></div>
+                                        <div class="trim-seek-handle" id="trimSeekHandle"></div>
+                                    </div>
+                                    <input type="range" id="trimSeekInput" class="trim-seek-input" min="0" max="1000" value="0" step="1" aria-label="Posición de reproducción">
+                                </div>
+
+                                <span class="trim-ctrl-time" id="trimDurationLabel">00:00</span>
+
+                                <div class="trim-volume-wrap">
+                                    <button type="button" class="trim-ctrl-btn trim-mute-btn" id="trimMuteBtn" aria-label="Silenciar">
+                                        <span id="trimVolumeIcon">🔊</span>
+                                    </button>
+                                    <input type="range" id="trimVolumeInput" class="trim-volume-input" min="0" max="1" value="1" step="0.01" aria-label="Volumen">
+                                </div>
+
+                                <select id="trimSpeedSelect" class="trim-speed-select" aria-label="Velocidad de reproducción">
+                                    <option value="0.5">0.5x</option>
+                                    <option value="0.75">0.75x</option>
+                                    <option value="1" selected>1x</option>
+                                    <option value="1.25">1.25x</option>
+                                    <option value="1.5">1.5x</option>
+                                    <option value="2">2x</option>
+                                </select>
+
+                                <button type="button" class="trim-ctrl-btn" id="trimFullscreenBtn" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ---------- Slider de recorte con playhead ---------- -->
+                        <div class="trim-slider-wrap">
+                            <div class="trim-track">
+                                <div class="trim-range" id="trimRange"></div>
+                                <div class="trim-playhead" id="trimPlayhead"></div>
+                            </div>
+                            <input type="range" id="trimStart" class="trim-range-input" min="0" max="100" value="0" step="1" aria-label="Inicio del recorte">
+                            <input type="range" id="trimEnd" class="trim-range-input" min="0" max="100" value="100" step="1" aria-label="Fin del recorte">
+                        </div>
+
+                        <div class="trim-quick-actions">
+                            <button type="button" class="trim-quick-btn" id="trimMarkStartBtn" disabled>⏮ Marcar inicio aquí</button>
+                            <button type="button" class="trim-quick-btn" id="trimMarkEndBtn" disabled>⏭ Marcar fin aquí</button>
+                        </div>
+
+                        <div class="trim-times">
+                            <label class="trim-time-field">
+                                <span>Inicio</span>
+                                <input type="text" id="trimStartTime" class="trim-time-input" value="00:00" inputmode="numeric">
+                            </label>
+
+                            <span class="trim-selection" id="trimSelectionLabel">0:00 seleccionados</span>
+
+                            <label class="trim-time-field trim-time-field-end">
+                                <span>Fin</span>
+                                <input type="text" id="trimEndTime" class="trim-time-input" value="00:00" inputmode="numeric">
+                            </label>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <button type="submit" class="startBtn">Descargar</button>
+
+            <div class="progress-line"></div>
+
+            <div class="result">
+
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span class="status-text"></span>
+                </div>
+
+                <div class="log-container"></div>
+
+            </div>
+
+            </form>
+
+        </main>
+
+        <aside class="sidebar sidebar-right" aria-label="Buscador de música e historial">
+
+            <div class="side-card">
+
+                <div class="side-card-header">
+                    <h2>Buscar Musica</h2>
+                    <p>Buscá en YouTube y elegí un resultado para autocompletar el enlace</p>
+                </div>
+
+                <form class="search-form" id="searchForm">
+                    <input
+                        type="text"
+                        id="searchQuery"
+                        class="search-input"
+                        placeholder="Artista, canción..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <button type="submit" class="search-btn" id="searchBtn">
+                        Buscar
+                    </button>
+
+                    <button id="cancelSearchBtn" class="search-cancel-btn" type="button" hidden>
+                        Cancelar
+                    </button>
+                </form>
+
+                <div class="search-status" id="searchStatus"></div>
+
+                <div class="search-results" id="searchResults"></div>
+
+                <div class="side-divider">
+                    <span>Historial</span>
+                </div>
+
+                <div class="history-status" id="historyStatus"></div>
+
+                <div class="history-list" id="historyList"></div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <div id="update-modal" class="update-modal hidden">
+
+        <div class="update-box">
+
+            <h2>Nueva actualización</h2>
+
+            <p id="update-text">
+                Descargando actualización...
+            </p>
+
+            <div class="progress">
+
+                <div id="progress-bar"></div>
+
+            </div>
+
+            <p id="progress-text">0%</p>
+
+            <button id="update-button" disabled>
+                Actualizar ahora
+            </button>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="/js/index.js"></script>
+
+</body>
+</html>

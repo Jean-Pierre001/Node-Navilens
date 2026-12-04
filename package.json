@@ -1,21 +1,21 @@
 {
-  "name": "accesibilidad-qr",
-  "version": "0.1.0",
-  "private": true,
-  "main": "app.js",
+  "name": "navilens",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "homepage": "https://github.com/Jean-Pierre001/Node-Navilens#readme",
+  "bugs": {
+    "url": "https://github.com/Jean-Pierre001/Node-Navilens/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jean-Pierre001/Node-Navilens.git"
+  },
+  "license": "ISC",
+  "author": "Jean Pierre Lobos",
   "type": "commonjs",
+  "main": "index.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "node --watch app.js"
-  },
-  "engines": {
-    "node": "24.x"
-  },
-  "dependencies": {
-    "better-sqlite3": "13.2.0",
-    "ejs": "7.0.2",
-    "express": "5.3.0",
-    "jsqr": "1.4.0",
-    "qrcode": "1.5.4"
+    "test": "echo \"Error: no test specified\" && exit 1"
   }
 }

@@ -1,1 +1,0 @@
-// Camara, QR y voz
