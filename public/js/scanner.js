@@ -718,6 +718,7 @@ if (root) {
 
     if (data?.type === 'ready') {
       updateHudValue('detector', 'Activo', 'success')
+      animationFrameId = requestAnimationFrame(sendFrame)
       return
     }
 
@@ -730,6 +731,8 @@ if (root) {
 
     if (data.error) {
       updateHudValue('detector', 'Error de detección', 'warning')
+    } else {
+      updateHudValue('detector', 'Activo', 'success')
     }
 
     processDetections(data.codes)
