@@ -56,6 +56,24 @@
 
     <div class="reader-menu-backdrop" data-menu-backdrop></div>
 
+    <button type="button" class="camera-log-toggle" data-log-toggle aria-expanded="false" aria-controls="camera-log-panel">
+      <span class="camera-live-dot" aria-hidden="true"></span>
+      LOG <span data-log-count>0</span>
+    </button>
+
+    <aside class="camera-log-panel" id="camera-log-panel" data-log-panel hidden aria-label="Registro de actividad de la cámara">
+      <header class="camera-log-header">
+        <div>
+          <strong>Monitor de cámara</strong>
+          <small>Actividad en tiempo real</small>
+        </div>
+        <span class="camera-log-live">EN VIVO</span>
+      </header>
+      <div class="camera-log-list" data-log-list aria-live="polite">
+        <div class="camera-log-entry"><time>--:--:--</time><span>Esperando inicio de cámara...</span></div>
+      </div>
+    </aside>
+
     <div class="reader-feedback" aria-live="polite" aria-atomic="true">
       <p class="reader-status" data-live-status>Apuntá la cámara a un AprilTag.</p>
       <p class="reader-announcement" data-text></p>
