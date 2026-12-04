@@ -39,6 +39,10 @@ if (root) {
   const detectResolutionsButton = $('detect-resolutions')
   const cameraDetectionStatus = $('camera-detection-status')
   const cameraCurrent = $('camera-current')
+  const logToggle = $('log-toggle')
+  const logPanel = $('log-panel')
+  const logList = $('log-list')
+  const logCount = $('log-count')
 
   const voiceSelect = $('voice')
   const rateInput = $('rate')
@@ -63,6 +67,35 @@ if (root) {
   let animationFrameId = null
   let isRunning = false
   let settingsReturnFocus = null
+  let processedFrames = 0
+  let lastPerformanceLogAt = 0
+
+  function addCameraLog(message, level = 'info') {
+    if (!logList) return
+
+    const entry = document.createElement('div')
+    entry.className = `camera-log-entry is-${level}`
+    const time = new Date().toLocaleTimeString('es-AR', { hour12: false })
+    const timestamp = document.createElement('time')
+    timestamp.textContent = time
+    const text = document.createElement('span')
+    text.textContent = message
+    entry.append(timestamp, text)
+    logList.prepend(entry)
+
+    while (logList.children.length > 40) {
+      logList.lastElementChild.remove()
+    }
+
+    if (logCount) logCount.textContent = String(logList.children.length)
+  }
+
+  function toggleCameraLogs(force) {
+    if (!logPanel || !logToggle) return
+    const show = typeof force === 'boolean' ? force : logPanel.hidden
+    logPanel.hidden = !show
+    logToggle.setAttribute('aria-expanded', String(show))
+  }
 
   function loadSettings() {
     try {
@@ -501,6 +534,7 @@ if (root) {
   }
 
   function cleanup() {
+    if (isRunning) addCameraLog('Se detuvo el flujo de cámara.', 'warning')
     isRunning = false
 
     if (animationFrameId !== null) {
@@ -590,6 +624,7 @@ if (root) {
 
   function processDetections(codes) {
     const now = Date.now()
+    if (codes.length) addCameraLog(`AprilTag detectado: ${codes.map(String).join(', ')}`, 'success')
     const detected = new Set(codes.map(String))
 
     for (const code of detectionCounts.keys()) {
@@ -612,6 +647,7 @@ if (root) {
       )
 
       if (canAnnounce) {
+        addCameraLog(`Lectura confirmada. Anunciando marcador ${code}.`, 'success')
         announce(code)
       }
 
@@ -622,6 +658,18 @@ if (root) {
   function handleWorkerMessage({ data }) {
     if (!isRunning) return
 
+    if (data?.type === 'ready') {
+      addCameraLog('Detector AprilTag WASM inicializado correctamente.', 'success')
+      return
+    }
+
+    if (data?.error) {
+      addCameraLog(`Error del detector: ${data.error}`, 'error')
+      setStatus('Error al procesar la imagen.')
+      animationFrameId = requestAnimationFrame(sendFrame)
+      return
+    }
+
     if (!data || !Array.isArray(data.codes)) {
       setStatus('Error al procesar la imagen.')
       animationFrameId = requestAnimationFrame(sendFrame)
@@ -629,6 +677,12 @@ if (root) {
     }
 
     processDetections(data.codes)
+    processedFrames += 1
+    const now = Date.now()
+    if (now - lastPerformanceLogAt >= 5000) {
+      addCameraLog(`Detector activo · ${processedFrames} fotogramas procesados desde el inicio.`)
+      lastPerformanceLogAt = now
+    }
 
     setStatus('Apuntá la cámara a un AprilTag.')
 
@@ -686,6 +740,9 @@ if (root) {
   }
 
   startButton.addEventListener('click', async () => {
+    addCameraLog('Solicitando inicio del lector...')
+    processedFrames = 0
+    lastPerformanceLogAt = 0
     startButton.disabled = true
     setStatus('Preparando cámara y detector...')
 
@@ -716,6 +773,7 @@ if (root) {
 
       const cameraResult = await getCameraStream()
       stream = cameraResult.stream
+      addCameraLog('Permiso de cámara concedido. Flujo recibido.', 'success')
 
       video.srcObject = stream
       await video.play()
@@ -725,6 +783,9 @@ if (root) {
 
       await populateCameraDevices()
       const enhancedModes = await applyCameraEnhancements(activeTrack)
+      const confirmedSettings = activeTrack.getSettings()
+      addCameraLog(`Captura activa: ${confirmedSettings.width || '?'}×${confirmedSettings.height || '?'} · ${confirmedSettings.frameRate ? Math.round(confirmedSettings.frameRate) + ' FPS' : 'FPS no informado'}.`, 'success')
+      addCameraLog(`Controles automáticos solicitados: ${enhancedModes.length ? enhancedModes.join(', ') : 'sin modos confirmados por el navegador'}.`, enhancedModes.length ? 'success' : 'warning')
 
       const cameraDetails = [
         activeSettings.width && activeSettings.height
@@ -746,13 +807,21 @@ if (root) {
 
       worker = new Worker('/js/detector.worker.js')
 
-      worker.onerror = () => {
+      worker.onerror = (event) => {
+        addCameraLog(`No se pudo cargar el detector: ${event.message || 'error del worker'}`, 'error')
         stopReader('No se pudo cargar el detector. Volvé a intentarlo.')
       }
 
       worker.onmessage = handleWorkerMessage
 
       isRunning = true
+      addCameraLog('Worker del detector creado. Esperando inicialización WASM...')
+      activeTrack.addEventListener('ended', () => {
+        if (isRunning) {
+          addCameraLog('La cámara se desconectó o dejó de transmitir.', 'error')
+          stopReader('La cámara se desconectó.')
+        }
+      })
 
       startPanel.hidden = true
       stage.hidden = false
@@ -762,9 +831,11 @@ if (root) {
       setStatus('Apuntá la cámara a un AprilTag.')
 
       speak('Cámara iniciada.', settings)
+      addCameraLog('Lector en funcionamiento. Esperando marcadores AprilTag.', 'success')
 
       sendFrame()
     } catch (error) {
+      addCameraLog(`Fallo al iniciar: ${error.message}`, 'error')
       cleanup()
       setStatus(`No se pudo iniciar: ${error.message}`)
     }
@@ -784,6 +855,8 @@ if (root) {
     closeMenu()
     menuButton.focus()
   })
+
+  logToggle?.addEventListener('click', () => toggleCameraLogs())
 
   stopButton.addEventListener('click', () => {
     stopReader()

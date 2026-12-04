@@ -15,6 +15,8 @@ const ready = AprilTagWasm({
     Array(7).fill('number')
   )(1.5, 0, 1, 1, 0, 0, 0)
 
+  postMessage({ type: 'ready' })
+
   return {
     Module,
     setBuffer: call(
