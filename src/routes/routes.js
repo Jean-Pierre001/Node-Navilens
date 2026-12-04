@@ -3,7 +3,10 @@
    ========================================================================== */
 
 import { Router } from "express";
-import { showCreate, createMarker, showQr, showReader, getMarker } from "../controllers/base.controller.js";
+import { showCreate, createMarker } from "../controllers/marker.controller.js";
+import { showQr } from "../controllers/qr.controller.js";
+import { showReader } from "../controllers/reader.controller.js";
+import { getMarker } from "../controllers/marker.api.controller.js";
 
 const router = Router();
 
