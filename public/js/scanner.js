@@ -65,6 +65,7 @@ if (root) {
   let isRunning = false
   let settingsReturnFocus = null
   let activeTrack = null
+  let cameraHudInterval = null
 
   function loadSettings() {
     try {
@@ -272,6 +273,23 @@ if (root) {
     return results
   }
 
+  function refreshCameraHud(track) {
+    if (!track || track.readyState !== 'live') return
+
+    const actual = track.getSettings()
+    const resolution = actual.width && actual.height
+      ? `${actual.width} × ${actual.height}`
+      : 'No informada'
+    const frameRate = actual.frameRate
+      ? `${Math.round(actual.frameRate)} FPS`
+      : 'No informado'
+
+    updateHudValue('resolution', resolution)
+    updateHudValue('fps', frameRate)
+    cameraCurrent.textContent = `${resolution} · ${frameRate}`
+    refreshCameraHud(track)
+  }
+
   function renderCameraHud(track, enhancementResults) {
     const actual = track.getSettings()
     const selectedCamera = cameraDeviceSelect?.selectedOptions[0]?.textContent
@@ -342,8 +360,12 @@ if (root) {
         throw new Error('Este navegador no permite acceder a la cámara.')
       }
 
+      const testVideoConstraints = settings.cameraDeviceId
+        ? { deviceId: { exact: settings.cameraDeviceId } }
+        : { facingMode: { ideal: 'environment' } }
+
       testStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: 'environment' } },
+        video: testVideoConstraints,
         audio: false
       })
 
@@ -583,6 +605,10 @@ if (root) {
     }
 
     activeTrack = null
+    if (cameraHudInterval !== null) {
+      clearInterval(cameraHudInterval)
+      cameraHudInterval = null
+    }
     updateCameraHudState('Cámara detenida', 'neutral')
     updateHudValue('detector', 'Detenido', 'neutral')
 
@@ -803,6 +829,7 @@ if (root) {
       await populateCameraDevices()
       const enhancementResults = await applyCameraEnhancements(activeTrack)
       renderCameraHud(activeTrack, enhancementResults)
+      cameraHudInterval = setInterval(() => refreshCameraHud(activeTrack), 1500)
 
       activeTrack.addEventListener('mute', () => {
         updateCameraHudState('Señal de cámara interrumpida', 'warning')
