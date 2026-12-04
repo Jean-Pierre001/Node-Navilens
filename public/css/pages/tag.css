@@ -1,0 +1,69 @@
+
+/* =========================================================
+   APRILTAG DETAIL
+========================================================= */
+
+.tag-container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tag-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.tag-heading h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.tag-heading span {
+  color: var(--panel-muted);
+  font-size: 11px;
+}
+
+.tag-heading .tag-family {
+  padding: 6px 9px;
+  border: 1px solid var(--panel-border);
+  border-radius: 5px;
+}
+
+.tag-preview {
+  display: flex;
+  justify-content: center;
+  padding: 35px 20px;
+  margin: 25px 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.tag {
+  width: 220px;
+  max-width: 100%;
+}
+
+.tag svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tag-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tag-actions .tag-back {
+  color: var(--panel-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.tag-actions .tag-back:hover {
+  color: var(--panel-text);
+}

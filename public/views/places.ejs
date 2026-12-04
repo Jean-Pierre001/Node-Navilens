@@ -1,30 +1,66 @@
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AprilTag Voz</title>
-  <link rel="stylesheet" href="/css/index.css">
-  <script type="module" src="/js/index.js"></script>
-</head>
-<body>
-  <nav><a href="/">Lugares</a> <a href="/reader">Lector</a></nav>
-  <main>
-    <h1>Crear un lugar</h1>
-    <% if (error) { %><p class="error" role="alert"><%= error %></p><% } %>
+<section class="places-page">
+
+  <div class="page-header">
+    <div>
+      <h2>Crear un lugar</h2>
+      <p>Registrá nuevos lugares y generá sus AprilTags.</p>
+    </div>
+  </div>
+
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+
+  <section class="panel-card">
     <form method="post" action="/places">
-      <label>Título (dónde estás) <input name="title" required value="<%= values.title || '' %>"></label>
-      <label>Peligro (opcional) <input name="warning" value="<%= values.warning || '' %>"></label>
-      <label>Descripción (qué hay) <textarea name="description" required><%= values.description || '' %></textarea></label>
-      <label>Cómo seguir (opcional) <textarea name="instructions"><%= values.instructions || '' %></textarea></label>
-      <button>Crear AprilTag</button>
+
+      <label>
+        Título (dónde estás)
+        <input name="title" required value="<%= values.title || '' %>">
+      </label>
+
+      <label>
+        Peligro (opcional)
+        <input name="warning" value="<%= values.warning || '' %>">
+      </label>
+
+      <label>
+        Descripción (qué hay)
+        <textarea name="description" required><%= values.description || '' %></textarea>
+      </label>
+
+      <label>
+        Cómo seguir (opcional)
+        <textarea name="instructions"><%= values.instructions || '' %></textarea>
+      </label>
+
+      <button type="submit">Crear AprilTag</button>
+
     </form>
-    <h2>Lugares creados</h2>
-    <ul>
-      <% places.forEach((p) => { %>
-        <li><a href="/places/<%= p.code %>">Tag <%= p.code %>: <%= p.title %></a></li>
-      <% }) %>
-    </ul>
-  </main>
-</body>
-</html>
+  </section>
+
+  <section class="places-list">
+    <div class="page-section-header">
+      <h2>Lugares creados</h2>
+      <span><%= places.length %> registros</span>
+    </div>
+
+    <% if (places.length === 0) { %>
+      <p class="empty-state">Todavía no hay lugares registrados.</p>
+    <% } else { %>
+      <div class="places-items">
+        <% places.forEach((p) => { %>
+          <a class="place-item" href="/places/<%= p.code %>">
+            <div>
+              <strong><%= p.title %></strong>
+              <span>Tag <%= p.code %></span>
+            </div>
+            <span class="place-arrow">→</span>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+
+  </section>
+
+</section>

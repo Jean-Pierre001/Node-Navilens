@@ -1,0 +1,136 @@
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.login-body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--panel-bg);
+  color: var(--panel-text);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.login-logo {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--panel-active);
+  font-size: 15px;
+}
+
+.login-card {
+  padding: 30px;
+  background: var(--panel-surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+}
+
+.login-heading {
+  margin-bottom: 28px;
+}
+
+.login-heading h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.login-heading p {
+  margin: 0;
+  color: var(--panel-muted);
+  font-size: 13px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  outline: none;
+  background: var(--panel-bg);
+  color: var(--panel-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.login-card input::placeholder {
+  color: #707783;
+}
+
+.login-card input:focus {
+  border-color: #697386;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e5e7eb;
+  color: #17191e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-card button:hover {
+  background: #ffffff;
+}
+
+.login-error {
+  margin: 0 0 20px;
+  padding: 11px 12px;
+  border: 1px solid #713b42;
+  border-radius: 6px;
+  background: #38252a;
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+.login-footer {
+  margin-top: 24px;
+  color: var(--panel-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px 20px;
+  }
+}

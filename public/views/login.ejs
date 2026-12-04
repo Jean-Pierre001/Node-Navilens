@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar | Node-Navilens</title>
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+<body class="login-body">
+
+  <main class="login-container">
+    <div class="login-brand">
+      <div class="login-logo">N</div>
+      <span>Node-Navilens</span>
+    </div>
+
+    <section class="login-card">
+      <div class="login-heading">
+        <h1>Ingresar</h1>
+        <p>Accedé a tu cuenta para continuar.</p>
+      </div>
+
+      <% if (error) { %>
+        <p class="login-error" role="alert"><%= error %></p>
+      <% } %>
+
+      <form method="post" action="/login">
+        <label>
+          Usuario
+          <input
+            type="text"
+            name="username"
+            autocomplete="username"
+            placeholder="Ingresá tu usuario"
+            required
+          >
+        </label>
+
+        <label>
+          Contraseña
+          <input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            placeholder="Ingresá tu contraseña"
+            required
+          >
+        </label>
+
+        <button type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <p class="login-footer">Node-Navilens</p>
+  </main>
+
+</body>
+</html>

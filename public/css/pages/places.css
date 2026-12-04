@@ -1,0 +1,134 @@
+
+/* =========================================================
+   PLACES
+========================================================= */
+
+.panel-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.panel-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--panel-text);
+  font-size: 12px;
+}
+
+.panel-card input,
+.panel-card textarea {
+  width: 100%;
+  padding: 11px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  outline: none;
+  background: #202329;
+  color: var(--panel-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.panel-card input:focus,
+.panel-card textarea:focus {
+  border-color: #697386;
+}
+
+.panel-card textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.panel-card button {
+  align-self: flex-start;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #e5e7eb;
+  color: #17191e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel-card button:hover {
+  background: #ffffff;
+}
+
+.places-list {
+  margin-top: 36px;
+}
+
+.page-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.page-section-header h2 {
+  font-size: 16px;
+}
+
+.page-section-header span {
+  color: var(--panel-muted);
+  font-size: 11px;
+}
+
+.places-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.place-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel-surface);
+  color: var(--panel-text);
+  text-decoration: none;
+}
+
+.place-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.place-item strong {
+  font-size: 13px;
+}
+
+.place-item span {
+  color: var(--panel-muted);
+  font-size: 11px;
+}
+
+.place-item:hover {
+  background: var(--panel-hover);
+}
+
+.place-arrow {
+  font-size: 18px !important;
+}
+
+.empty-state {
+  padding: 20px;
+  border: 1px dashed var(--panel-border);
+  border-radius: 8px;
+  color: var(--panel-muted);
+  font-size: 13px;
+}
+
+.error {
+  margin-bottom: 20px;
+  color: #f87171;
+  font-size: 13px;
+}

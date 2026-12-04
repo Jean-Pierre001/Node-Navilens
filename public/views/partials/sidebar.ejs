@@ -1,0 +1,44 @@
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-logo">
+      <i class="icon-placeholder"></i>
+    </div>
+    <span>Node-Navilens</span>
+  </div>
+
+  <div class="sidebar-section">
+    <span class="sidebar-section-title">GENERAL</span>
+
+    <nav class="sidebar-nav">
+      <% if (user && user.permissions && user.permissions.includes('create')) { %>
+        <a
+          href="/"
+          class="sidebar-link <%= currentPath === '/' ? 'active' : '' %>"
+        >
+          <i class="sidebar-icon">⌂</i>
+          <span>Lugares</span>
+        </a>
+      <% } %>
+
+      <% if (user && user.permissions && user.permissions.includes('read')) { %>
+        <a
+          href="/reader"
+          class="sidebar-link <%= currentPath.startsWith('/reader') ? 'active' : '' %>"
+        >
+          <i class="sidebar-icon">⌕</i>
+          <span>Lector</span>
+        </a>
+      <% } %>
+    </nav>
+  </div>
+
+  <div class="sidebar-bottom">
+    <form action="/logout" method="POST">
+      <button type="submit" class="sidebar-link sidebar-logout">
+        <i class="sidebar-icon">↪</i>
+        <span>Cerrar sesión</span>
+      </button>
+    </form>
+  </div>
+</aside>

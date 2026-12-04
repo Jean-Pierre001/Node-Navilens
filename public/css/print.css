@@ -1,3 +1,50 @@
-.sheet { text-align: center; }
-.tag svg { width: min(100%, 15cm); height: auto; }
-@media print { nav, button { display: none; } }
+/* =========================================================
+   PRINT
+========================================================= */
+
+.sheet {
+  text-align: center;
+}
+
+.tag svg {
+  width: min(100%, 15cm);
+  height: auto;
+}
+
+@media print {
+  .sidebar,
+  .navbar,
+  .sidebar-bottom,
+  button,
+  .tag-back {
+    display: none !important;
+  }
+
+  .panel-layout,
+  .panel-main,
+  .panel-content {
+    display: block;
+    width: 100%;
+    min-height: auto;
+    padding: 0;
+    margin: 0;
+    border: none;
+  }
+
+  .tag-container {
+    max-width: none;
+    border: none;
+    padding: 0;
+  }
+
+  .tag-preview {
+    border: none;
+    padding: 0;
+    margin: 20px 0;
+  }
+
+  .tag {
+    width: 15cm;
+    max-width: 100%;
+  }
+}

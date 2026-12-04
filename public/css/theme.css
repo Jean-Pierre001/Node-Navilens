@@ -1,0 +1,15 @@
+
+/* =========================================================
+   THEME - DARK MINIMALIST
+========================================================= */
+
+:root {
+  --panel-bg: #202329;
+  --panel-sidebar: #17191e;
+  --panel-surface: #282c34;
+  --panel-border: #343942;
+  --panel-text: #f1f2f4;
+  --panel-muted: #9298a4;
+  --panel-hover: #292e37;
+  --panel-active: #343a46;
+}

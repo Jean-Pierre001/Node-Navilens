@@ -1,0 +1,63 @@
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+  height: 68px;
+  min-height: 68px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--panel-border);
+  box-sizing: border-box;
+}
+
+.navbar-heading h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+}
+
+.navbar-user-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.navbar-user-role {
+  color: var(--panel-muted);
+  font-size: 10px;
+}
+
+.navbar-avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--panel-surface);
+  border: 1px solid var(--panel-border);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 18px;
+  }
+}

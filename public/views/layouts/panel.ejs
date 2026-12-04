@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle || 'Panel' %> | Node-Navilens</title>
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+<body class="panel-body">
+
+  <div class="panel-layout">
+
+    <%- include('../partials/sidebar') %>
+
+    <div class="panel-main">
+
+      <%- include('../partials/navbar') %>
+
+      <main class="panel-content">
+        <%- include(contentView) %>
+      </main>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="/js/index.js"></script>
+</body>
+</html>

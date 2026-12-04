@@ -1,0 +1,18 @@
+<header class="navbar">
+  <div class="navbar-heading">
+    <h1><%= pageTitle || 'Panel' %></h1>
+  </div>
+
+  <div class="navbar-user">
+    <div class="navbar-user-info">
+      <span class="navbar-user-name">
+        <%= user && (user.name || user.username) ? (user.name || user.username) : 'Usuario' %>
+      </span>
+      <span class="navbar-user-role">Cuenta activa</span>
+    </div>
+
+    <div class="navbar-avatar">
+      <%= user && user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
+    </div>
+  </div>
+</header>

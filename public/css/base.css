@@ -1,6 +1,38 @@
-body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 40rem; padding: 1rem; font-size: 1.1rem; }
-nav { display: flex; gap: 1rem; }
-form, label { display: flex; flex-direction: column; gap: .35rem; }
-form { gap: 1rem; }
-input, textarea, button { font: inherit; padding: .7rem; }
-.error { color: #b00020; font-weight: bold; }
+
+/* =========================================================
+   BASE - GLOBAL
+========================================================= */
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1.1rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+form,
+label {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+
+form {
+  gap: 1rem;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  padding: .7rem;
+}
+
+.error {
+  color: #b00020;
+  font-weight: bold;
+}

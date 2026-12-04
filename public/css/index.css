@@ -1,4 +1,20 @@
-/* Punto de entrada: comentar una línea desactiva ese estilo */
+/* BASE */
 @import url('./base.css');
+
+/* THEME */
+@import url('./theme.css');
+
+/* PANEL */
+@import url('./panel/layout.css');
+@import url('./panel/sidebar.css');
+@import url('./panel/navbar.css');
+@import url('./panel/content.css');
+
+/* PAGES */
+@import url('./pages/places.css');
+@import url('./pages/tag.css');
+@import url('./pages/login.css');
+
+/* FEATURES */
 @import url('./reader.css');
 @import url('./print.css');
