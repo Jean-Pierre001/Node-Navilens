@@ -541,3 +541,18 @@ body.reader-active.reader-menu-open .reader-menu-backdrop {
     gap: 8px 10px;
   }
 }
+
+
+.reader-camera-hud-heading .reader-camera-live-dot {
+  background: #f0b44d;
+}
+
+.reader-camera-hud-heading:has([data-state="success"]) .reader-camera-live-dot {
+  background: #55d68b;
+  box-shadow: 0 0 10px rgba(85, 214, 139, 0.6);
+}
+
+.reader-camera-hud-heading:has([data-state="warning"]) .reader-camera-live-dot {
+  background: #f0b44d;
+  box-shadow: 0 0 10px rgba(240, 180, 77, 0.55);
+}
