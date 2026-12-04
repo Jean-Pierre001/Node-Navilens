@@ -432,3 +432,112 @@ body.reader-active.reader-menu-open .reader-menu-backdrop {
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
 }
+
+
+/* =========================================================
+   LIVE CAMERA STATUS HUD
+========================================================= */
+
+.reader-camera-hud {
+  position: absolute;
+  z-index: 1002;
+  top: max(76px, calc(env(safe-area-inset-top) + 64px));
+  left: max(16px, env(safe-area-inset-left));
+  width: min(310px, calc(100% - 32px));
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  color: #fff;
+  background: rgba(13, 17, 23, 0.68);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none;
+}
+
+.reader-camera-hud-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+}
+
+.reader-camera-hud-heading strong {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+
+.reader-camera-hud-heading > span:last-child {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.68);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reader-camera-live-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #f0b44d;
+  box-shadow: 0 0 10px rgba(240, 180, 77, 0.55);
+}
+
+.reader-camera-hud-heading strong[data-state="success"] + span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.reader-camera-hud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding-top: 10px;
+}
+
+.reader-camera-hud-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.reader-camera-hud-grid span {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.67rem;
+}
+
+.reader-camera-hud-grid strong {
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.reader-camera-hud-grid strong[data-state="success"] {
+  color: #8ee0ad;
+}
+
+.reader-camera-hud-grid strong[data-state="warning"] {
+  color: #ffd080;
+}
+
+.reader-camera-hud-grid strong[data-state="neutral"] {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 600px) {
+  .reader-camera-hud {
+    top: max(70px, calc(env(safe-area-inset-top) + 58px));
+    left: max(12px, env(safe-area-inset-left));
+    width: min(278px, calc(100% - 24px));
+    padding: 10px 11px;
+  }
+
+  .reader-camera-hud-grid {
+    gap: 8px 10px;
+  }
+}
