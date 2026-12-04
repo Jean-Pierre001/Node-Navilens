@@ -26,6 +26,41 @@
   <section class="reader-stage" data-stage hidden>
     <video data-video autoplay playsinline muted></video>
 
+    <div class="reader-camera-hud" data-camera-hud aria-label="Estado de cámara y detector">
+      <div class="reader-camera-hud-heading">
+        <span class="reader-camera-live-dot" aria-hidden="true"></span>
+        <strong data-hud-camera-state data-state="neutral">Preparando cámara</strong>
+        <span data-hud-camera-name>Cámara trasera automática</span>
+      </div>
+
+      <div class="reader-camera-hud-grid">
+        <div>
+          <span>Resolución</span>
+          <strong data-hud-resolution>—</strong>
+        </div>
+        <div>
+          <span>Frecuencia</span>
+          <strong data-hud-fps>—</strong>
+        </div>
+        <div>
+          <span>Enfoque</span>
+          <strong data-hud-focus data-state="neutral">Consultando…</strong>
+        </div>
+        <div>
+          <span>Exposición</span>
+          <strong data-hud-exposure data-state="neutral">Consultando…</strong>
+        </div>
+        <div>
+          <span>Balance de blancos</span>
+          <strong data-hud-white-balance data-state="neutral">Consultando…</strong>
+        </div>
+        <div>
+          <span>Detector AprilTag</span>
+          <strong data-hud-detector data-state="neutral">Iniciando…</strong>
+        </div>
+      </div>
+    </div>
+
     <div class="reader-controls">
       <button
         type="button"
