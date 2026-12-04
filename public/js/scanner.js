@@ -39,6 +39,7 @@ if (root) {
   const detectResolutionsButton = $('detect-resolutions')
   const cameraDetectionStatus = $('camera-detection-status')
   const cameraCurrent = $('camera-current')
+  const cameraHud = $('camera-hud')
 
   const voiceSelect = $('voice')
   const rateInput = $('rate')
@@ -63,6 +64,7 @@ if (root) {
   let animationFrameId = null
   let isRunning = false
   let settingsReturnFocus = null
+  let activeTrack = null
 
   function loadSettings() {
     try {
@@ -195,38 +197,100 @@ if (root) {
     }
   }
 
-  async function applyCameraEnhancements(track) {
-    const capabilities = track.getCapabilities?.()
-    if (!capabilities) return []
+  function updateHudValue(name, value, state = 'neutral') {
+    const element = cameraHud?.querySelector(`[data-hud-${name}]`)
+    if (!element) return
 
-    const advanced = []
-    const applied = []
+    element.textContent = value
+    element.dataset.state = state
+  }
+
+  function updateCameraHudState(message, state = 'neutral') {
+    updateHudValue('camera-state', message, state)
+  }
+
+  async function applyCameraEnhancements(track) {
+    const capabilities = track.getCapabilities?.() || {}
+    const results = {}
 
     const modes = [
-      ['focusMode', 'continuous'],
-      ['exposureMode', 'continuous'],
-      ['whiteBalanceMode', 'continuous']
+      ['focusMode', 'continuous', 'Enfoque'],
+      ['exposureMode', 'continuous', 'Exposición'],
+      ['whiteBalanceMode', 'continuous', 'Balance de blancos']
     ]
 
-    for (const [property, preferredMode] of modes) {
+    for (const [property, preferredMode, label] of modes) {
       const supportedModes = capabilities[property]
 
-      if (Array.isArray(supportedModes) && supportedModes.includes(preferredMode)) {
-        advanced.push({ [property]: preferredMode })
-        applied.push(property)
+      if (!Array.isArray(supportedModes)) {
+        results[property] = {
+          text: 'No disponible',
+          state: 'neutral'
+        }
+        continue
       }
-    }
 
-    if (advanced.length) {
+      if (!supportedModes.includes(preferredMode)) {
+        results[property] = {
+          text: 'No compatible',
+          state: 'warning'
+        }
+        continue
+      }
+
       try {
-        await track.applyConstraints({ advanced })
+        await track.applyConstraints({
+          advanced: [{ [property]: preferredMode }]
+        })
+
+        const actualMode = track.getSettings()[property]
+
+        if (actualMode === preferredMode) {
+          results[property] = {
+            text: 'Continuo · aplicado',
+            state: 'success'
+          }
+        } else if (actualMode) {
+          results[property] = {
+            text: `Actual: ${actualMode}`,
+            state: 'warning'
+          }
+        } else {
+          results[property] = {
+            text: 'Solicitud aceptada · sin confirmación',
+            state: 'warning'
+          }
+        }
       } catch {
-        // Algunos navegadores informan capacidades que no aceptan en applyConstraints.
-        return []
+        results[property] = {
+          text: 'No aplicado',
+          state: 'warning'
+        }
       }
     }
 
-    return applied
+    return results
+  }
+
+  function renderCameraHud(track, enhancementResults) {
+    const actual = track.getSettings()
+    const selectedCamera = cameraDeviceSelect?.selectedOptions[0]?.textContent
+    const resolution = actual.width && actual.height
+      ? `${actual.width} × ${actual.height}`
+      : 'No informada'
+    const frameRate = actual.frameRate
+      ? `${Math.round(actual.frameRate)} FPS`
+      : 'No informado'
+
+    updateHudValue('camera-name', selectedCamera || 'Cámara trasera automática')
+    updateHudValue('resolution', resolution)
+    updateHudValue('fps', frameRate)
+    updateHudValue('focus', enhancementResults.focusMode.text, enhancementResults.focusMode.state)
+    updateHudValue('exposure', enhancementResults.exposureMode.text, enhancementResults.exposureMode.state)
+    updateHudValue('white-balance', enhancementResults.whiteBalanceMode.text, enhancementResults.whiteBalanceMode.state)
+    updateCameraHudState('Cámara activa', 'success')
+
+    cameraCurrent.textContent = `${resolution} · ${frameRate}`
   }
 
   function renderCameraResolutions(resolutions) {
@@ -518,6 +582,10 @@ if (root) {
       stream = null
     }
 
+    activeTrack = null
+    updateCameraHudState('Cámara detenida', 'neutral')
+    updateHudValue('detector', 'Detenido', 'neutral')
+
     video.pause()
     video.srcObject = null
 
@@ -622,10 +690,20 @@ if (root) {
   function handleWorkerMessage({ data }) {
     if (!isRunning) return
 
+    if (data?.type === 'ready') {
+      updateHudValue('detector', 'Activo', 'success')
+      return
+    }
+
     if (!data || !Array.isArray(data.codes)) {
       setStatus('Error al procesar la imagen.')
+      updateHudValue('detector', 'Error de respuesta', 'warning')
       animationFrameId = requestAnimationFrame(sendFrame)
       return
+    }
+
+    if (data.error) {
+      updateHudValue('detector', 'Error de detección', 'warning')
     }
 
     processDetections(data.codes)
@@ -720,28 +798,29 @@ if (root) {
       video.srcObject = stream
       await video.play()
 
-      const activeTrack = stream.getVideoTracks()[0]
-      const activeSettings = activeTrack.getSettings()
+      activeTrack = stream.getVideoTracks()[0]
 
       await populateCameraDevices()
-      const enhancedModes = await applyCameraEnhancements(activeTrack)
+      const enhancementResults = await applyCameraEnhancements(activeTrack)
+      renderCameraHud(activeTrack, enhancementResults)
 
-      const cameraDetails = [
-        activeSettings.width && activeSettings.height
-          ? `${activeSettings.width} × ${activeSettings.height}`
-          : 'Resolución no informada',
-        activeSettings.frameRate
-          ? `${Math.round(activeSettings.frameRate)} FPS`
-          : null,
-        enhancedModes.includes('focusMode')
-          ? 'autofocus continuo'
-          : null
-      ].filter(Boolean)
+      activeTrack.addEventListener('mute', () => {
+        updateCameraHudState('Señal de cámara interrumpida', 'warning')
+      })
 
-      cameraCurrent.textContent = cameraDetails.join(' · ')
+      activeTrack.addEventListener('unmute', () => {
+        updateCameraHudState('Cámara activa', 'success')
+      })
+
+      activeTrack.addEventListener('ended', () => {
+        updateCameraHudState('Cámara desconectada', 'warning')
+      })
+
+      updateHudValue('detector', 'Iniciando…', 'neutral')
 
       if (cameraResult.fallback) {
         setStatus('La resolución elegida ya no está disponible. Se utilizó la predeterminada.')
+        updateCameraHudState('Resolución alternativa activa', 'warning')
       }
 
       worker = new Worker('/js/detector.worker.js')
