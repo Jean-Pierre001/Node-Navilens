@@ -312,6 +312,7 @@ if (root) {
         settings.cameraResolution = ''
         saveSettings()
         cameraResolutionSelect.value = ''
+
         return {
           stream: await navigator.mediaDevices.getUserMedia({
             video: videoConstraints,
@@ -464,12 +465,16 @@ if (root) {
   function sendFrame() {
     if (!isRunning || !worker) return
 
-    if (!video.videoWidth) {
+    if (!video.videoWidth || !video.videoHeight) {
       animationFrameId = requestAnimationFrame(sendFrame)
       return
     }
 
-    const scale = Math.min(1, 640 / video.videoWidth)
+    const maxDimension = 1280
+    const scale = Math.min(
+      1,
+      maxDimension / Math.max(video.videoWidth, video.videoHeight)
+    )
 
     canvas.width = Math.round(video.videoWidth * scale)
     canvas.height = Math.round(video.videoHeight * scale)
@@ -486,11 +491,13 @@ if (root) {
     const gray = new Uint8Array(width * height)
 
     for (let i = 0; i < gray.length; i++) {
+      const offset = i * 4
+
       gray[i] = (
-        data[i * 4] +
-        data[i * 4 + 1] +
-        data[i * 4 + 2]
-      ) / 3
+        77 * data[offset] +
+        150 * data[offset + 1] +
+        29 * data[offset + 2]
+      ) >> 8
     }
 
     worker.postMessage(
@@ -628,6 +635,7 @@ if (root) {
 
       const activeTrack = stream.getVideoTracks()[0]
       const activeSettings = activeTrack.getSettings()
+
       cameraCurrent.textContent = activeSettings.width && activeSettings.height
         ? `${activeSettings.width} × ${activeSettings.height}${activeSettings.frameRate ? ` · ${Math.round(activeSettings.frameRate)} FPS` : ''}`
         : 'El navegador no informó la resolución'
