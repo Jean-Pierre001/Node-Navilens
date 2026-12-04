@@ -1,6 +1,8 @@
 /* Corre el detector WASM fuera del hilo principal */
 importScripts('vendor/apriltag_wasm.js')
 
+let readyMessageSent = false
+
 const ready = AprilTagWasm({
   locateFile: (file) => `/js/vendor/${file}`
 }).then((Module) => {
@@ -42,6 +44,11 @@ onmessage = async ({ data }) => {
     }
 
     const { Module, setBuffer, detect } = await ready
+
+    if (!readyMessageSent) {
+      readyMessageSent = true
+      postMessage({ type: 'ready' })
+    }
 
     const buffer = setBuffer(width, height, width)
 
