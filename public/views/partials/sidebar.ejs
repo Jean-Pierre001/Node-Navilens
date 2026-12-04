@@ -17,15 +17,15 @@
           class="sidebar-link <%= currentPath === '/' ? 'active' : '' %>"
         >
           <i class="sidebar-icon">⌂</i>
-          <span>Lugares</span>
+          <span>Home</span>
         </a>
 
         <a
-          href="/mis-qr"
-          class="sidebar-link <%= currentPath.startsWith('/mis-qr') ? 'active' : '' %>"
+          href="/mis-marcadores"
+          class="sidebar-link <%= currentPath.startsWith('/mis-marcadores') ? 'active' : '' %>"
         >
           <i class="sidebar-icon">✎</i>
-          <span><%= user.permissions.includes('admin') ? 'Todos los QR' : 'Mis QR' %></span>
+          <span><%= user.permissions.includes('admin') ? 'Todos los Marcadores' : 'Mis Marcadores' %></span>
         </a>
       <% } %>
 

@@ -2,8 +2,8 @@
 
   <div class="page-header">
     <div>
-      <h2><%= isAdmin ? 'Todos los QR' : 'Mis QR' %></h2>
-      <p><%= isAdmin ? 'Editá o borrá cualquier QR del sistema.' : 'Editá o borrá los QR que creaste.' %></p>
+      <h2><%= isAdmin ? 'Todos los marcadores' : 'Mis marcadores' %></h2>
+      <p><%= isAdmin ? 'Editá o borrá cualquier marcador del sistema.' : 'Editá o borrá los marcadores que creaste.' %></p>
     </div>
   </div>
 
@@ -16,7 +16,7 @@
   <% } %>
 
   <% if (places.length === 0) { %>
-    <p class="empty-state">No hay QR para mostrar.</p>
+    <p class="empty-state">No hay marcadores para mostrar.</p>
   <% } else { %>
     <div class="manage-items">
       <% places.forEach((p) => { %>
@@ -30,11 +30,11 @@
 
           <div class="manage-actions">
             <a class="manage-button" href="/places/<%= p.code %>">Ver</a>
-            <a class="manage-button" href="/mis-qr/<%= p.code %>/editar">Editar</a>
+            <a class="manage-button" href="/mis-marcadores/<%= p.code %>/editar">Editar</a>
 
             <form
               method="post"
-              action="/mis-qr/<%= p.code %>/borrar"
+              action="/mis-marcadores/<%= p.code %>/borrar"
               data-confirm="¿Borrar &quot;<%= p.title %>&quot; (tag <%= p.code %>)? No se puede deshacer."
             >
               <button type="submit" class="manage-button danger">Borrar</button>

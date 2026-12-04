@@ -607,7 +607,7 @@ if (root) {
           throw new Error('Tu sesión venció. Volvé a iniciar sesión.')
         }
 
-        throw new Error('No se pudieron cargar los lugares.')
+        throw new Error('No se pudieron cargar los marcadores.')
       }
 
       const list = await response.json()

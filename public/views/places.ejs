@@ -2,8 +2,8 @@
 
   <div class="page-header">
     <div>
-      <h2>Crear un lugar</h2>
-      <p>Registrá nuevos lugares y generá sus AprilTags.</p>
+      <h2>Crear un marcador</h2>
+      <p>Registrá nuevos marcadores y generá sus AprilTags.</p>
     </div>
   </div>
 
@@ -34,19 +34,19 @@
         <textarea name="instructions"><%= values.instructions || '' %></textarea>
       </label>
 
-      <button type="submit">Crear AprilTag</button>
+      <button type="submit">Crear Marcador</button>
 
     </form>
   </section>
 
   <section class="places-list">
     <div class="page-section-header">
-      <h2>Lugares creados</h2>
+      <h2>Marcadores creados</h2>
       <span><%= places.length %> registros</span>
     </div>
 
     <% if (places.length === 0) { %>
-      <p class="empty-state">Todavía no hay lugares registrados.</p>
+      <p class="empty-state">Todavía no hay marcadores registrados.</p>
     <% } else { %>
       <div class="places-items">
         <% places.forEach((p) => { %>

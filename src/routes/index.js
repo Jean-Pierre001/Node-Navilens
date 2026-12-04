@@ -13,10 +13,10 @@ router.get('/', can('create'), places.index);
 router.post('/places', can('create'), places.create);
 router.get('/places/:code', can('create'), places.show);
 
-router.get('/mis-qr', can('create'), manage.index);
-router.get('/mis-qr/:code/editar', can('create'), manage.edit);
-router.post('/mis-qr/:code', can('create'), manage.update);
-router.post('/mis-qr/:code/borrar', can('create'), manage.destroy);
+router.get('/mis-marcadores', can('create'), manage.index);
+router.get('/mis-marcadores/:code/editar', can('create'), manage.edit);
+router.post('/mis-marcadores/:code', can('create'), manage.update);
+router.post('/mis-marcadores/:code/borrar', can('create'), manage.destroy);
 
 router.get('/reader', can('read'), reader.index);
 router.get('/api/contents', can('read'), reader.contents);

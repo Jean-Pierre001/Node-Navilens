@@ -2,7 +2,7 @@
 
   <div class="page-header">
     <div>
-      <h2>Editar QR</h2>
+      <h2>Editar Marcador</h2>
       <p>Tag <%= place.code %>. El código impreso sigue siendo el mismo.</p>
     </div>
   </div>
@@ -12,7 +12,7 @@
   <% } %>
 
   <section class="panel-card">
-    <form method="post" action="/mis-qr/<%= place.code %>">
+    <form method="post" action="/mis-marcadores/<%= place.code %>">
 
       <label>
         Título (dónde estás)
@@ -35,7 +35,7 @@
       </label>
 
       <button type="submit">Guardar cambios</button>
-      <a href="/mis-qr" class="manage-cancel">Cancelar</a>
+      <a href="/mis-marcadores" class="manage-cancel">Cancelar</a>
 
     </form>
   </section>

@@ -4,7 +4,7 @@ const placeService = require('../services/placeService');
 exports.index = (req, res) => {
   res.render('layouts/panel', {
     ...placeService.list(),
-    pageTitle: 'Lugares',
+    pageTitle: 'Marcadores',
     currentPath: req.path,
     contentView: '../places'
   });
@@ -16,7 +16,7 @@ exports.create = (req, res) => {
 
   res.status(result.status).render('layouts/panel', {
     ...result.data,
-    pageTitle: 'Lugares',
+    pageTitle: 'Marcadores',
     currentPath: result.view === 'tag' ? `/places/${result.data.place.code}` : req.path,
     contentView: `../${result.view}`
   });
@@ -27,7 +27,7 @@ exports.show = (req, res) => {
 
   res.status(result.status).render('layouts/panel', {
     ...result.data,
-    pageTitle: result.view === 'tag' ? 'Detalle del lugar' : 'Lugares',
+    pageTitle: result.view === 'tag' ? 'Detalle del marcador' : 'Marcadores',
     currentPath: req.path,
     contentView: `../${result.view}`
   });
