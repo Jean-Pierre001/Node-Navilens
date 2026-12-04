@@ -1,7 +1,7 @@
 {
   "name": "navilens",
   "version": "1.0.0",
-  "description": "",
+  "description": "Prototipo para crear y leer códigos QR accesibles",
   "keywords": [],
   "homepage": "https://github.com/Jean-Pierre001/Node-Navilens#readme",
   "bugs": {
@@ -13,9 +13,20 @@
   },
   "license": "ISC",
   "author": "Jean Pierre Lobos",
-  "type": "commonjs",
-  "main": "index.js",
+  "type": "module",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.2.0",
+    "ejs": "7.0.2",
+    "express": "5.3.0",
+    "jsqr": "1.4.0",
+    "qrcode": "1.5.4"
   }
 }

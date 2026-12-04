@@ -1,14 +1,8 @@
-// ---------- Punto de entrada ----------
-// Cada import ejecuta el código de ese módulo (registra sus listeners, etc).
-// preview.js va primero porque format-selector.js y playlist-toggle.js
-// dependen de las funciones que exporta (loadPreview, closeTrimPanel).
+/* ==========================================================================
+   MAIN JS INDEX
+   ========================================================================== */
 
-import "./preview.js";
-import "./format-selector.js";
-import "./playlist-toggle.js";
-import "./placeholder.js";
-import "./search.js";
-import "./history.js";
-import "./download-form.js";
-import "./updater.js";
-import "./youtube-auth.js";
+import "./print.js";
+import "./scanner.js";
+import "./speech.js";
+import "./result.js";
