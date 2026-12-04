@@ -151,6 +151,30 @@
       </section>
 
       <section class="reader-settings-group">
+        <h3>Cámara</h3>
+
+        <div class="reader-setting">
+          <label for="reader-camera-resolution">Resolución de captura</label>
+          <select id="reader-camera-resolution" data-camera-resolution>
+            <option value="">Automática (predeterminada por el dispositivo)</option>
+          </select>
+          <small>Elegí una resolución detectada en la cámara. El modo seleccionado se aplicará al iniciar el lector.</small>
+        </div>
+
+        <div class="reader-setting">
+          <button type="button" class="reader-button reader-button-secondary" data-detect-resolutions>
+            Detectar resoluciones disponibles
+          </button>
+          <small data-camera-detection-status aria-live="polite">Detectá los modos disponibles para esta cámara.</small>
+        </div>
+
+        <div class="reader-setting">
+          <label>Resolución activa</label>
+          <output data-camera-current>Sin cámara activa</output>
+        </div>
+      </section>
+
+      <section class="reader-settings-group">
         <h3>Detección</h3>
 
         <div class="reader-setting">
