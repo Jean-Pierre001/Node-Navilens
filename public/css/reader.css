@@ -1,2 +1,266 @@
-[data-reader] button { width: 100%; }
-[data-video] { width: 100%; }
+
+/* =========================================================
+   READER - GENERAL
+========================================================= */
+
+.reader-page {
+  width: 100%;
+}
+
+.reader-page [hidden] {
+  display: none !important;
+}
+
+[data-reader] button {
+  cursor: pointer;
+}
+
+[data-reader] button:focus-visible {
+  outline: 3px solid #75a9ff;
+  outline-offset: 3px;
+}
+
+[data-reader] button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-video] {
+  width: 100%;
+}
+
+
+/* =========================================================
+   READER - START PANEL
+========================================================= */
+
+.reader-start-panel {
+  width: 100%;
+}
+
+.reader-start-panel [data-start] {
+  width: 100%;
+  padding: 14px;
+}
+
+
+/* =========================================================
+   READER - FULLSCREEN LAYOUT
+========================================================= */
+
+body.reader-active {
+  overflow: hidden;
+  height: 100%;
+}
+
+body.reader-active .panel-layout {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.reader-active .panel-main {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+body.reader-active .navbar {
+  display: none;
+}
+
+body.reader-active .panel-content {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   READER - CAMERA
+========================================================= */
+
+.reader-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+}
+
+.reader-stage [data-video] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+
+/* =========================================================
+   READER - FLOATING CONTROLS
+========================================================= */
+
+.reader-controls {
+  position: absolute;
+  z-index: 1003;
+  top: max(16px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.reader-controls button {
+  display: grid;
+  place-items: center;
+
+  min-width: 48px;
+  min-height: 48px;
+
+  padding: 10px 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+
+  background: rgba(20, 22, 27, 0.85);
+  color: #fff;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  pointer-events: auto;
+}
+
+.reader-menu-button {
+  width: 48px;
+  font-size: 23px !important;
+}
+
+.reader-controls button:active {
+  background: rgba(60, 65, 75, 0.95);
+}
+
+
+/* =========================================================
+   READER - FEEDBACK
+========================================================= */
+
+.reader-feedback {
+  position: absolute;
+  z-index: 1002;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 24px 20px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 0, 0, 0.72)
+  );
+
+  color: #fff;
+  pointer-events: none;
+}
+
+.reader-feedback p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.reader-feedback [data-text] {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   READER - SIDEBAR OVERLAY
+========================================================= */
+
+body.reader-active .sidebar {
+  position: fixed;
+  z-index: 1002;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 280px;
+  max-width: 85vw;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  overflow-y: auto;
+
+  border-right: 1px solid var(--panel-border);
+  border-bottom: none;
+
+  transform: translateX(-105%);
+  transition: transform 0.25s ease;
+}
+
+body.reader-active.reader-menu-open .sidebar {
+  transform: translateX(0);
+}
+
+
+/* =========================================================
+   READER - SIDEBAR BACKDROP
+========================================================= */
+
+.reader-menu-backdrop {
+  display: none;
+
+  position: fixed;
+  z-index: 1001;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+body.reader-active.reader-menu-open .reader-menu-backdrop {
+  display: block;
+}
+
+
+/* =========================================================
+   READER - REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  body.reader-active .sidebar {
+    transition: none;
+  }
+}
