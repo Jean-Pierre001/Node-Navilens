@@ -11,7 +11,8 @@ const DEFAULT_SETTINGS = {
   repeatAfterMs: 4000,
   confirmFrames: 2,
   announcementGapMs: 1200,
-  cameraResolution: ''
+  cameraResolution: '',
+  cameraDeviceId: ''
 }
 
 const root = document.querySelector('[data-reader]')
@@ -34,6 +35,7 @@ if (root) {
   const settingsButtons = root.querySelectorAll('[data-settings-open]')
   const testVoiceButton = $('test-voice')
   const cameraResolutionSelect = $('camera-resolution')
+  const cameraDeviceSelect = $('camera-device')
   const detectResolutionsButton = $('detect-resolutions')
   const cameraDetectionStatus = $('camera-detection-status')
   const cameraCurrent = $('camera-current')
@@ -153,6 +155,80 @@ if (root) {
     cameraDetectionStatus.textContent = message
   }
 
+  async function populateCameraDevices() {
+    if (!navigator.mediaDevices?.enumerateDevices || !cameraDeviceSelect) return
+
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices()
+      const cameras = devices.filter((device) => device.kind === 'videoinput')
+      const previousValue = settings.cameraDeviceId
+
+      cameraDeviceSelect.replaceChildren()
+
+      const automaticOption = document.createElement('option')
+      automaticOption.value = ''
+      automaticOption.textContent = 'Automática (cámara trasera)'
+      cameraDeviceSelect.append(automaticOption)
+
+      cameras.forEach((camera, index) => {
+        const option = document.createElement('option')
+        option.value = camera.deviceId
+        option.textContent = camera.label || `Cámara ${index + 1}`
+        cameraDeviceSelect.append(option)
+      })
+
+      const savedCameraExists = cameras.some(
+        (camera) => camera.deviceId === previousValue
+      )
+
+      cameraDeviceSelect.value = savedCameraExists ? previousValue : ''
+
+      if (!savedCameraExists && previousValue) {
+        settings.cameraDeviceId = ''
+        saveSettings()
+      }
+
+      cameraDeviceSelect.disabled = cameras.length <= 1
+    } catch {
+      cameraDeviceSelect.disabled = true
+      updateCameraStatus('El navegador no permitió enumerar las cámaras disponibles.')
+    }
+  }
+
+  async function applyCameraEnhancements(track) {
+    const capabilities = track.getCapabilities?.()
+    if (!capabilities) return []
+
+    const advanced = []
+    const applied = []
+
+    const modes = [
+      ['focusMode', 'continuous'],
+      ['exposureMode', 'continuous'],
+      ['whiteBalanceMode', 'continuous']
+    ]
+
+    for (const [property, preferredMode] of modes) {
+      const supportedModes = capabilities[property]
+
+      if (Array.isArray(supportedModes) && supportedModes.includes(preferredMode)) {
+        advanced.push({ [property]: preferredMode })
+        applied.push(property)
+      }
+    }
+
+    if (advanced.length) {
+      try {
+        await track.applyConstraints({ advanced })
+      } catch {
+        // Algunos navegadores informan capacidades que no aceptan en applyConstraints.
+        return []
+      }
+    }
+
+    return applied
+  }
+
   function renderCameraResolutions(resolutions) {
     const previousValue = settings.cameraResolution
     cameraResolutionSelect.replaceChildren()
@@ -208,6 +284,7 @@ if (root) {
       })
 
       const track = testStream.getVideoTracks()[0]
+      await populateCameraDevices()
       const capabilities = track.getCapabilities?.()
       const initial = track.getSettings()
       const candidates = [
@@ -290,7 +367,12 @@ if (root) {
 
   async function getCameraStream() {
     const videoConstraints = {
-      facingMode: { ideal: 'environment' }
+      width: { ideal: 1920 },
+      height: { ideal: 1080 },
+      frameRate: { ideal: 30, max: 30 },
+      ...(settings.cameraDeviceId
+        ? { deviceId: { exact: settings.cameraDeviceId } }
+        : { facingMode: { ideal: 'environment' } })
     }
 
     if (settings.cameraResolution) {
@@ -587,6 +669,11 @@ if (root) {
       updateCameraStatus('La resolución elegida se aplicará al iniciar la cámara nuevamente.')
     })
 
+    cameraDeviceSelect?.addEventListener('change', () => {
+      updateSetting('cameraDeviceId', cameraDeviceSelect.value)
+      updateCameraStatus('La cámara elegida se utilizará al iniciar el lector nuevamente.')
+    })
+
     detectResolutionsButton.addEventListener('click', detectCameraResolutions)
 
     testVoiceButton.addEventListener('click', () => {
@@ -636,9 +723,22 @@ if (root) {
       const activeTrack = stream.getVideoTracks()[0]
       const activeSettings = activeTrack.getSettings()
 
-      cameraCurrent.textContent = activeSettings.width && activeSettings.height
-        ? `${activeSettings.width} × ${activeSettings.height}${activeSettings.frameRate ? ` · ${Math.round(activeSettings.frameRate)} FPS` : ''}`
-        : 'El navegador no informó la resolución'
+      await populateCameraDevices()
+      const enhancedModes = await applyCameraEnhancements(activeTrack)
+
+      const cameraDetails = [
+        activeSettings.width && activeSettings.height
+          ? `${activeSettings.width} × ${activeSettings.height}`
+          : 'Resolución no informada',
+        activeSettings.frameRate
+          ? `${Math.round(activeSettings.frameRate)} FPS`
+          : null,
+        enhancedModes.includes('focusMode')
+          ? 'autofocus continuo'
+          : null
+      ].filter(Boolean)
+
+      cameraCurrent.textContent = cameraDetails.join(' · ')
 
       if (cameraResult.fallback) {
         setStatus('La resolución elegida ya no está disponible. Se utilizó la predeterminada.')
