@@ -419,3 +419,16 @@ body.reader-active.reader-menu-open .reader-menu-backdrop {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   CAMERA PREVIEW QUALITY
+========================================================= */
+
+.reader-stage video {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
