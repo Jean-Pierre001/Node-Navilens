@@ -154,11 +154,19 @@
         <h3>Cámara</h3>
 
         <div class="reader-setting">
+          <label for="reader-camera-device">Cámara</label>
+          <select id="reader-camera-device" data-camera-device>
+            <option value="">Automática (cámara trasera)</option>
+          </select>
+          <small>Elegí la cámara física del teléfono. La cámara principal suele ofrecer el mejor equilibrio entre detalle y estabilidad.</small>
+        </div>
+
+        <div class="reader-setting">
           <label for="reader-camera-resolution">Resolución de captura</label>
           <select id="reader-camera-resolution" data-camera-resolution>
             <option value="">Automática (predeterminada por el dispositivo)</option>
           </select>
-          <small>Elegí una resolución detectada en la cámara. El modo seleccionado se aplicará al iniciar el lector.</small>
+          <small>Elegí una resolución compatible. En modo automático se solicita hasta 1920 × 1080 a 30 FPS, si el dispositivo lo permite.</small>
         </div>
 
         <div class="reader-setting">
@@ -166,6 +174,7 @@
             Detectar resoluciones disponibles
           </button>
           <small data-camera-detection-status aria-live="polite">Detectá los modos disponibles para esta cámara.</small>
+          <small>El lector solicita autofocus, exposición y balance de blancos continuos cuando el navegador y la cámara los admiten.</small>
         </div>
 
         <div class="reader-setting">
