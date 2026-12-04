@@ -4,6 +4,7 @@ const express = require('express')
 const session = require('express-session')
 const routes = require('./routes')
 const { shareUser } = require('./utils/auth')
+const { notFound } = require('./middleware/errorPages')
 
 const app = express()
 const publicDir = path.join(__dirname, '..', 'public')
@@ -34,6 +35,9 @@ app.use('/js', express.static(path.join(publicDir, 'js')))
 
 // Rutas
 app.use(routes)
+
+// Página accesible para direcciones inexistentes
+app.use(notFound)
 
 const port = process.env.PORT || 3000
 app.listen(port, () => console.log(`http://localhost:${port}`))
