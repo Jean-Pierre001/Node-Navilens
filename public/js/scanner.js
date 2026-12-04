@@ -1,7 +1,18 @@
 
 import { speak, stopSpeaking } from './speech.js'
 
-const REPEAT_AFTER_MS = 4000
+const STORAGE_KEY = 'nodeNavilens.readerSettings'
+
+const DEFAULT_SETTINGS = {
+  voiceURI: '',
+  rate: 1,
+  volume: 1,
+  pitch: 1,
+  repeatAfterMs: 4000,
+  confirmFrames: 2,
+  announcementGapMs: 1200
+}
+
 const root = document.querySelector('[data-reader]')
 
 if (root) {
@@ -14,43 +25,144 @@ if (root) {
   const menuButton = $('menu-toggle')
   const menuBackdrop = $('menu-backdrop')
   const stopButton = $('stop')
-
   const sidebar = document.querySelector('#panel-sidebar')
+
+  const settingsPanel = $('settings-panel')
+  const settingsBackdrop = $('settings-backdrop')
+  const settingsClose = $('settings-close')
+  const settingsButtons = root.querySelectorAll('[data-settings-open]')
+  const testVoiceButton = $('test-voice')
+
+  const voiceSelect = $('voice')
+  const rateInput = $('rate')
+  const volumeInput = $('volume')
+  const pitchInput = $('pitch')
+  const repeatInput = $('repeat')
+  const confirmInput = $('confirm-frames')
+  const gapInput = $('announcement-gap')
 
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
 
-  const lastSeen = new Map()
+  let settings = loadSettings()
+  let voices = []
 
   let contents = new Map()
-  let previous = new Set()
+  let detectionCounts = new Map()
+  let lastSeenAt = new Map()
 
   let worker = null
   let stream = null
   let animationFrameId = null
   let isRunning = false
+  let settingsReturnFocus = null
 
-  const setStatus = (text) => {
-    $('status').textContent = text
+  function loadSettings() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')
+
+      return {
+        ...DEFAULT_SETTINGS,
+        ...stored
+      }
+    } catch {
+      return { ...DEFAULT_SETTINGS }
+    }
   }
 
-  const say = (text) => {
+  function saveSettings() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+  }
+
+  function formatSeconds(milliseconds) {
+    const seconds = milliseconds / 1000
+    return `${Number(seconds.toFixed(1))} segundos`
+  }
+
+  function updateOutputs() {
+    $('rate-value').textContent = `${Number(settings.rate).toFixed(1)}x`
+    $('volume-value').textContent = `${Math.round(settings.volume * 100)}%`
+    $('pitch-value').textContent = Number(settings.pitch).toFixed(1)
+    $('repeat-value').textContent = formatSeconds(settings.repeatAfterMs)
+    $('gap-value').textContent = formatSeconds(settings.announcementGapMs)
+  }
+
+  function applySettingsToInputs() {
+    voiceSelect.value = settings.voiceURI
+    rateInput.value = settings.rate
+    volumeInput.value = settings.volume
+    pitchInput.value = settings.pitch
+    repeatInput.value = settings.repeatAfterMs
+    confirmInput.value = settings.confirmFrames
+    gapInput.value = settings.announcementGapMs
+
+    updateOutputs()
+  }
+
+  function populateVoices() {
+    if (!('speechSynthesis' in window)) return
+
+    voices = speechSynthesis.getVoices()
+
+    const previousValue = settings.voiceURI
+    voiceSelect.replaceChildren()
+
+    const defaultOption = document.createElement('option')
+    defaultOption.value = ''
+    defaultOption.textContent = 'Automática (español)'
+    voiceSelect.append(defaultOption)
+
+    voices
+      .slice()
+      .sort((a, b) => {
+        const aSpanish = a.lang.toLowerCase().startsWith('es')
+        const bSpanish = b.lang.toLowerCase().startsWith('es')
+        return Number(bSpanish) - Number(aSpanish)
+      })
+      .forEach((voice) => {
+        const option = document.createElement('option')
+        option.value = voice.voiceURI
+        option.textContent = `${voice.name} (${voice.lang})`
+        voiceSelect.append(option)
+      })
+
+    const voiceExists = voices.some(
+      (voice) => voice.voiceURI === previousValue
+    )
+
+    if (!voiceExists) {
+      settings.voiceURI = ''
+      saveSettings()
+    }
+
+    voiceSelect.value = settings.voiceURI
+  }
+
+  function updateSetting(key, value) {
+    settings[key] = value
+    saveSettings()
+    updateOutputs()
+  }
+
+  function setStatus(message) {
+    const startStatus = $('start-status')
+    const liveStatus = $('live-status')
+
+    if (startStatus) startStatus.textContent = message
+    if (liveStatus) liveStatus.textContent = message
+  }
+
+  function say(text) {
     $('text').textContent = text
-    speak(text)
+    speak(text, settings)
   }
 
-  const announce = (code) => {
-    const now = Date.now()
-    const isNew = now - (lastSeen.get(code) ?? 0) > REPEAT_AFTER_MS
-
-    lastSeen.set(code, now)
-
-    if (!isNew) return
-
-    const place = contents.get(code)
+  function announce(code) {
+    const place = contents.get(String(code))
 
     if (!place) {
-      return say('Este código no pertenece al sistema.')
+      say('Este código no pertenece al sistema.')
+      return
     }
 
     const message = [
@@ -60,29 +172,32 @@ if (root) {
       place.instructions
     ]
       .filter(Boolean)
-      .map((text) => text.replace(/[.\s]+$/, ''))
-      .join('. ') + '.'
+      .map((text) => String(text).replace(/[.\s]+$/, ''))
+      .join('. ')
 
-    say(message)
+    if (message) say(`${message}.`)
   }
 
-  const closeMenu = () => {
+  function closeMenu() {
     document.body.classList.remove('reader-menu-open')
 
     menuButton.setAttribute('aria-expanded', 'false')
     menuButton.setAttribute('aria-label', 'Abrir menú de navegación')
   }
 
-  const openMenu = () => {
-    document.body.classList.add('reader-menu-open')
+  function openMenu() {
+    if (!sidebar) return
 
+    closeSettings()
+
+    document.body.classList.add('reader-menu-open')
     menuButton.setAttribute('aria-expanded', 'true')
     menuButton.setAttribute('aria-label', 'Cerrar menú de navegación')
 
     sidebar.querySelector('a, button')?.focus()
   }
 
-  const toggleMenu = () => {
+  function toggleMenu() {
     const isOpen = document.body.classList.contains('reader-menu-open')
 
     if (isOpen) {
@@ -93,7 +208,29 @@ if (root) {
     }
   }
 
-  const cleanup = () => {
+  function openSettings(button) {
+    closeMenu()
+
+    settingsReturnFocus = button || document.activeElement
+
+    settingsPanel.hidden = false
+    settingsBackdrop.hidden = false
+
+    settingsClose.focus()
+  }
+
+  function closeSettings() {
+    if (settingsPanel.hidden) return
+
+    settingsPanel.hidden = true
+    settingsBackdrop.hidden = true
+
+    if (settingsReturnFocus?.isConnected) {
+      settingsReturnFocus.focus()
+    }
+  }
+
+  function cleanup() {
     isRunning = false
 
     if (animationFrameId !== null) {
@@ -116,30 +253,28 @@ if (root) {
 
     stopSpeaking()
 
-    previous.clear()
-    lastSeen.clear()
+    detectionCounts.clear()
+    lastSeenAt.clear()
     contents.clear()
 
     closeMenu()
+    closeSettings()
 
     document.body.classList.remove('reader-active')
 
     stage.hidden = true
     startPanel.hidden = false
-
     startButton.disabled = false
   }
 
-  const stopReader = (message = 'Cámara detenida. Tocá el botón para empezar nuevamente.') => {
+  function stopReader(message = 'Cámara detenida. Tocá el botón para empezar nuevamente.') {
     cleanup()
-
     $('text').textContent = ''
     setStatus(message)
-
     startButton.focus()
   }
 
-  const sendFrame = () => {
+  function sendFrame() {
     if (!isRunning || !worker) return
 
     if (!video.videoWidth) {
@@ -177,31 +312,100 @@ if (root) {
     )
   }
 
-  const handleWorkerMessage = ({ data }) => {
+  function processDetections(codes) {
+    const now = Date.now()
+    const detected = new Set(codes.map(String))
+
+    for (const code of detectionCounts.keys()) {
+      if (!detected.has(code)) {
+        detectionCounts.delete(code)
+      }
+    }
+
+    for (const code of detected) {
+      const count = (detectionCounts.get(code) || 0) + 1
+
+      detectionCounts.set(code, count)
+
+      if (count < settings.confirmFrames) continue
+
+      const previousSeen = lastSeenAt.get(code)
+      const canAnnounce = (
+        previousSeen === undefined ||
+        now - previousSeen >= settings.repeatAfterMs
+      )
+
+      if (canAnnounce) {
+        announce(code)
+      }
+
+      lastSeenAt.set(code, now)
+    }
+  }
+
+  function handleWorkerMessage({ data }) {
     if (!isRunning) return
 
     if (!data || !Array.isArray(data.codes)) {
       setStatus('Error al procesar la imagen.')
+      animationFrameId = requestAnimationFrame(sendFrame)
       return
     }
 
-    data.codes
-      .filter((code) => previous.has(code))
-      .forEach(announce)
-
-    previous = new Set(data.codes)
+    processDetections(data.codes)
 
     setStatus('Apuntá la cámara a un AprilTag.')
 
     animationFrameId = requestAnimationFrame(sendFrame)
   }
 
+  function handleSettingEvents() {
+    voiceSelect.addEventListener('change', () => {
+      updateSetting('voiceURI', voiceSelect.value)
+    })
+
+    rateInput.addEventListener('input', () => {
+      updateSetting('rate', Number(rateInput.value))
+    })
+
+    volumeInput.addEventListener('input', () => {
+      updateSetting('volume', Number(volumeInput.value))
+    })
+
+    pitchInput.addEventListener('input', () => {
+      updateSetting('pitch', Number(pitchInput.value))
+    })
+
+    repeatInput.addEventListener('input', () => {
+      updateSetting('repeatAfterMs', Number(repeatInput.value))
+    })
+
+    confirmInput.addEventListener('change', () => {
+      updateSetting('confirmFrames', Number(confirmInput.value))
+    })
+
+    gapInput.addEventListener('input', () => {
+      updateSetting('announcementGapMs', Number(gapInput.value))
+    })
+
+    testVoiceButton.addEventListener('click', () => {
+      stopSpeaking()
+      speak(
+        'Esta es una prueba de la configuración de voz del lector de AprilTags.',
+        settings
+      )
+    })
+  }
+
   startButton.addEventListener('click', async () => {
     startButton.disabled = true
-
-    speak('Cámara iniciada.')
+    setStatus('Preparando cámara y detector...')
 
     try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error('El navegador no permite acceder a la cámara.')
+      }
+
       const response = await fetch('/api/contents')
 
       if (!response.ok) {
@@ -218,7 +422,9 @@ if (root) {
         throw new Error('La respuesta del servidor no es válida.')
       }
 
-      contents = new Map(list.map((place) => [place.code, place]))
+      contents = new Map(
+        list.map((place) => [String(place.code), place])
+      )
 
       stream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -227,7 +433,6 @@ if (root) {
       })
 
       video.srcObject = stream
-
       await video.play()
 
       worker = new Worker('/js/detector.worker.js')
@@ -247,14 +452,22 @@ if (root) {
 
       setStatus('Apuntá la cámara a un AprilTag.')
 
-      sendFrame()
+      speak('Cámara iniciada.', settings)
 
+      sendFrame()
     } catch (error) {
       cleanup()
-
       setStatus(`No se pudo iniciar: ${error.message}`)
     }
   })
+
+  settingsButtons.forEach((button) => {
+    button.addEventListener('click', () => openSettings(button))
+  })
+
+  settingsClose.addEventListener('click', closeSettings)
+
+  settingsBackdrop.addEventListener('click', closeSettings)
 
   menuButton.addEventListener('click', toggleMenu)
 
@@ -268,14 +481,29 @@ if (root) {
   })
 
   document.addEventListener('keydown', (event) => {
-    if (
-      event.key === 'Escape' &&
-      document.body.classList.contains('reader-menu-open')
-    ) {
-      closeMenu()
-      menuButton.focus()
+    if (event.key === 'Escape') {
+      if (!settingsPanel.hidden) {
+        closeSettings()
+        return
+      }
+
+      if (document.body.classList.contains('reader-menu-open')) {
+        closeMenu()
+        menuButton.focus()
+      }
     }
   })
 
   window.addEventListener('pagehide', cleanup)
+
+  if ('speechSynthesis' in window) {
+    populateVoices()
+    speechSynthesis.addEventListener('voiceschanged', populateVoices)
+  } else {
+    voiceSelect.disabled = true
+    testVoiceButton.disabled = true
+  }
+
+  applySettingsToInputs()
+  handleSettingEvents()
 }
