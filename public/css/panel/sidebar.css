@@ -1,4 +1,3 @@
-
 /* =========================================================
    SIDEBAR
 ========================================================= */
@@ -17,22 +16,26 @@
 
 .sidebar-brand {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   padding: 0 10px;
-  margin-bottom: 42px;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
+  margin-bottom: 36px;
 }
 
-.sidebar-logo {
-  width: 48px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--panel-active);
+.sidebar-logo-img {
+  width: 100%;
+  max-width: 168px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.sidebar-prototype {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--panel-muted);
+  letter-spacing: 0.2px;
 }
 
 .sidebar-section-title {
@@ -100,6 +103,15 @@
   color: var(--panel-muted);
 }
 
+.sidebar-attribution {
+  display: block;
+  margin-top: 10px;
+  padding: 0 12px;
+  color: var(--panel-muted);
+  font-size: 11px;
+  opacity: 0.7;
+}
+
 @media (max-width: 768px) {
   .sidebar {
     width: 100%;
@@ -112,6 +124,10 @@
 
   .sidebar-brand {
     margin-bottom: 20px;
+  }
+
+  .sidebar-logo-img {
+    max-width: 140px;
   }
 
   .sidebar-nav {

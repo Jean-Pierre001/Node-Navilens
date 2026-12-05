@@ -1,4 +1,3 @@
-
 const path = require('path')
 const express = require('express')
 const session = require('express-session')
@@ -31,6 +30,7 @@ app.use(shareUser)
 // Archivos públicos
 app.use('/css', express.static(path.join(publicDir, 'css')))
 app.use('/js', express.static(path.join(publicDir, 'js')))
+app.use('/images', express.static(path.join(publicDir, 'images')))
 
 // Rutas
 app.use(routes)
