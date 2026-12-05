@@ -31,19 +31,57 @@
   border-radius: 5px;
 }
 
+/* =========================================================
+   TAG PREVIEW
+========================================================= */
+
 .tag-preview {
+  position: relative;
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  padding: 35px 20px;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  min-height: 520px;
+  padding: 45px 65px 25px;
   margin: 25px 0;
+  box-sizing: border-box;
   border: 1px solid var(--panel-border);
   border-radius: 8px;
   background: #fff;
+  overflow: hidden;
 }
 
+/* =========================================================
+   BACKGROUND IMAGE
+========================================================= */
+
+.tag-preview-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   APRILTAG
+========================================================= */
+
 .tag {
-  width: 220px;
+  position: relative;
+  z-index: 1;
+  width: 260px;
   max-width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .2);
 }
 
 .tag svg {
@@ -51,6 +89,89 @@
   width: 100%;
   height: auto;
 }
+
+/* =========================================================
+   BACKGROUND NAVIGATION
+========================================================= */
+
+.background-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .65);
+  color: white;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.background-arrow:hover {
+  background: rgba(0, 0, 0, .9);
+}
+
+#bg-prev {
+  left: 15px;
+}
+
+#bg-next {
+  right: 15px;
+}
+
+/* =========================================================
+   BACKGROUND SELECTOR
+========================================================= */
+
+.background-selector {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 650px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, .65);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.background-option {
+  flex: 0 0 85px;
+  height: 60px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+  transition: border-color .2s, transform .2s;
+}
+
+.background-option:hover {
+  transform: translateY(-2px);
+}
+
+.background-option.active {
+  border-color: #fff;
+}
+
+.background-option img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   ACTIONS
+========================================================= */
 
 .tag-actions {
   display: flex;
@@ -66,4 +187,30 @@
 
 .tag-actions .tag-back:hover {
   color: var(--panel-text);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+  .tag-preview {
+    min-height: 400px;
+    padding: 40px 45px 20px;
+    gap: 25px;
+  }
+
+  .tag {
+    width: 210px;
+  }
+
+  .background-option {
+    flex-basis: 70px;
+    height: 50px;
+  }
+
+  .background-arrow {
+    width: 32px;
+    height: 32px;
+  }
 }

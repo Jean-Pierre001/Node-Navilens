@@ -2,3 +2,4 @@
 import './print.js';
 import './scanner.js';
 import './confirm.js';
+import './tag-backgrounds.js';
